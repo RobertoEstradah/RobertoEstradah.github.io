@@ -13,26 +13,31 @@
 <style>
 @font-face { font-family: Inst; src: url(assets/instrument-serif.ttf) format("truetype"); font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #12264F; }
-body { min-height: 100vh; color: #EDE6D6; font: 400 18px/1.4 Inst, Georgia, serif; position: relative; overflow-x: hidden; }
-body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; }
-body::before { background: radial-gradient(ellipse at 50% 30%, #fff2, #0007); }
-body::after { background: url(assets/grano.png); mix-blend-mode: overlay; opacity: .9; }
+/* Paleta del portafolio (DESIGN.md): Stone en claro, Graphite en oscuro. Única excepción: el punto rojo, firma de la cuenta. */
+:root { --bg: #DAD6CD; --text: #27241D; --muted: #56524B; --faint: #615D56; --card: #FBF6ED; --card-hover: #EFEBE2; --line: #C1BDB5;
+  --ink: #27241D; --on-ink: #FBF6ED; --mark: #C1BDB5; --grano: .35; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1F1E1C; --text: #F8F7F4; --muted: #A3A19F; --faint: #959391; --card: #2B2A28; --card-hover: #333230;
+  --line: #3B3A38; --ink: #F8F7F4; --on-ink: #1F1E1C; --mark: #535250; --grano: .5; } }
+html { background: var(--bg); }
+body { min-height: 100vh; color: var(--text); font: 400 18px/1.4 Inst, Georgia, serif; position: relative; overflow-x: hidden; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: url(assets/grano.png); mix-blend-mode: overlay; opacity: var(--grano); }
 main { max-width: 1040px; margin: 0 auto; padding: clamp(32px, 7vw, 72px) clamp(20px, 5vw, 48px); }
 header { display: flex; gap: clamp(16px, 3vw, 28px); align-items: center; }
 .av { width: clamp(84px, 14vw, 128px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; }
-h1 { font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: 1; color: #fff; }
+h1 { font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: 1; }
 h1 b { color: #E0372B; font-weight: 400; }
-.lema { font-size: clamp(20px, 3.4vw, 28px); margin-top: 10px; }
-mark { background: #6C9CFF; color: #1A1D2E; padding: 0 .2em; }
+.lema { font-size: clamp(20px, 3.4vw, 28px); margin-top: 10px; color: var(--muted); }
+mark { background: var(--mark); color: var(--text); padding: 0 .2em; }
 .cuerpo { max-width: 420px; margin-top: clamp(36px, 6vw, 64px); }
-nav a { display: block; padding: 14px 20px; margin-bottom: 12px; background: #0B0B0D; color: #EDE6D6; font-size: 24px; text-decoration: none; transition: transform .25s cubic-bezier(.4, 0, .2, 1); }
-nav a:hover { transform: translateX(4px); }
-nav a span { float: right; font: 14px/34px ui-monospace, Consolas, monospace; color: #8a867e; }
-nav .pro { background: #EDE6D6; color: #1A1D2E; margin-top: 28px; }
-nav .pro span { color: #5b5850; }
-a:focus-visible { outline: 3px solid #6C9CFF; outline-offset: 3px; }
-footer { margin-top: 56px; font: 13px ui-monospace, Consolas, monospace; color: #9aa3b8; }
+nav a { display: block; padding: 14px 22px; margin-bottom: 12px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px;
+  font-size: 24px; text-decoration: none; transition: transform .25s cubic-bezier(.4, 0, .2, 1), background-color .25s cubic-bezier(.4, 0, .2, 1); }
+nav a:hover { transform: translateX(4px); background: var(--card-hover); }
+nav a span { float: right; font: 500 14px/34px "IBM Plex Mono", ui-monospace, Consolas, monospace; color: var(--faint); }
+nav .pro { background: var(--ink); color: var(--on-ink); border-color: var(--ink); margin-top: 28px; }
+nav .pro:hover { background: var(--ink); opacity: .9; }
+nav .pro span { color: var(--on-ink); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+footer { margin-top: 56px; font: 500 13px "IBM Plex Mono", ui-monospace, Consolas, monospace; color: var(--faint); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
