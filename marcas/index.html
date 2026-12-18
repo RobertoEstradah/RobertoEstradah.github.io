@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrocinios · Roberto Estrada.</title>
+<meta name="description" content="Patrocinios en los videos de divulgación de Roberto Estrada: cómo funcionan y qué no acepto.">
+<meta property="og:title" content="Patrocinios · Roberto Estrada.">
+<meta property="og:description" content="Patrocina mis videos de divulgación: cómo funciona y qué no acepto.">
+<meta property="og:image" content="https://robertoestradah.github.io/assets/foto-grande.jpg">
+<meta property="og:url" content="https://robertoestradah.github.io/marcas/">
+<link rel="icon" href="../assets/foto.jpg">
+<link rel="preload" href="../assets/instrument-serif-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () { var t = "light"; try { t = localStorage.getItem("theme") || t; } catch (e) {} document.documentElement.setAttribute("data-theme", t); })();
+</script>
+<style>
+@font-face { font-family: Inst; src: url(../assets/instrument-serif-400.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Gara; src: url(../assets/eb-garamond.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(../assets/montserrat-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(../assets/montserrat-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+/* Identidad D, «Gaceta»: módulos distintos que se alternan (The New Yorker), arte calculado con la física de cada tema (Quanta),
+   la persona al centro (El Físico Barbudo). Claro: papel blanco y tinta. Oscuro: los colores de la maqueta C. */
+:root { --bg: #FFFFFF; --text: #111111; --muted: #444444; --faint: #6B6B6B; --rule: #111111; --soft: #E2E2E2;
+  --rojo: #E0372B; --rojo-txt: #C8302A; --panel: #111111; --panel-text: #FFFFFF; --panel-muted: #D6D6D6; --panel-rojo: #FF6B5E;
+  --pie: #111111; --tipo: #1A1D2E; color-scheme: light; }
+[data-theme="dark"] { --bg: #0C0D10; --text: #F1ECE2; --muted: #C9C4BA; --faint: #8F8B84; --rule: #F1ECE2; --soft: #2A2D35;
+  --rojo: #FF4B3E; --rojo-txt: #FF6B5E; --panel: #12264F; --panel-text: #F1ECE2; --panel-muted: #C9D3EA; --panel-rojo: #FF6B5E;
+  --pie: #07080A; --tipo: #1A1D2E; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { color: var(--text); font: 400 19px/1.55 Gara, Georgia, serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+.w { max-width: 1316px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.serif { font-family: Inst, Georgia, serif; font-weight: 400; }
+.punto { color: var(--rojo); font-weight: 400; }
+.k { display: block; font: 600 11.5px/1.3 Montserrat, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--rojo-txt); }
+.meta { font: 600 12px/1.4 Montserrat, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--panel); color: var(--panel-text); padding: 8px 14px; z-index: 200; }
+.skip:focus { left: 8px; }
+
+/* Cabecera de revista: nombre centrado y lema; la barra del menú queda fija */
+.mast { text-align: center; padding: clamp(18px, 3vw, 30px) 0 clamp(10px, 1.6vw, 14px); }
+.logo { font-size: clamp(34px, 5vw, 64px); line-height: 1; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; }
+.lema { font-style: italic; font-size: clamp(16px, 1.4vw, 19px); color: var(--muted); margin-top: 8px; }
+#site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
+.barra { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--soft); }
+#main-nav ul { list-style: none; display: flex; gap: clamp(18px, 2.4vw, 32px); }
+#main-nav a { font: 600 13px Montserrat, system-ui, sans-serif; text-decoration: none; padding: 14px 0; }
+#main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+#main-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.icon-btn { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 0; cursor: pointer; color: var(--text); }
+#theme-toggle { position: absolute; right: 0; }
+.menu-toggle { display: none; position: absolute; left: 0; width: auto; gap: 10px; grid-auto-flow: column; font: 600 13px Montserrat, system-ui, sans-serif; }
+.lineas { display: grid; gap: 4px; }
+.lineas span { display: block; width: 18px; height: 2px; background: currentColor; transition: transform .25s cubic-bezier(.23, 1, .32, 1), opacity .2s; }
+.menu-toggle[aria-expanded="true"] .lineas span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .lineas span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .lineas span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.theme-icon .sun-core, .theme-icon .moon-bite, .theme-icon .sun-rays { transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.23, 1, .32, 1), opacity .2s ease; }
+.theme-icon .sun-core { transform: scale(.58); }
+.theme-icon .moon-bite { transform: translate(7px, -7px); }
+[data-theme="light"] .theme-icon .sun-core { transform: scale(1); }
+[data-theme="light"] .theme-icon .moon-bite { transform: none; }
+[data-theme="light"] .theme-icon .sun-rays { transform: rotate(-45deg) scale(.5); opacity: 0; }
+
+/* Botones redondos de revista */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 20px; border: 1px solid var(--text); border-radius: 99px;
+  font: 600 13px Montserrat, system-ui, sans-serif; text-decoration: none; transition: background-color .25s cubic-bezier(.4, 0, .2, 1), color .25s cubic-bezier(.4, 0, .2, 1); }
+.pill:hover, .pill-solid { background: var(--text); color: var(--bg); }
+.pill-solid:hover { background: transparent; color: var(--text); }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+
+/* Bloque partido en negativo: texto en el panel, arte al lado (portada y Conóceme) */
+.partido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.panel { background: var(--panel); color: var(--panel-text); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(40px, 5vw, 72px); }
+.panel .k { color: var(--panel-rojo); }
+.panel p { color: var(--panel-muted); max-width: 30em; }
+.panel .pill { border-color: color-mix(in srgb, var(--panel-text) 40%, transparent); }
+.panel .pill:hover { background: var(--panel-text); color: var(--panel); }
+.titulo { font: 400 clamp(38px, 3.9vw, 58px)/1.02 Inst, Georgia, serif; text-transform: uppercase; margin: 14px 0 18px; text-wrap: balance; }
+.hero { min-height: clamp(440px, 64vh, 600px); }
+.hero-arte { position: relative; margin: 0; }
+.hero-arte img, .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-arte figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 24px 16px; font-style: italic; font-size: 15px; line-height: 1.4; color: #C9D3EA; background: linear-gradient(transparent, #0B1226); }
+
+/* ¡Hola! en dos columnas, como la presentación de El Físico Barbudo */
+.hola { columns: 2; column-gap: clamp(32px, 5vw, 72px); column-rule: 1px solid var(--soft); padding-top: clamp(40px, 6vw, 72px); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--muted); }
+.hola p { break-inside: avoid; }
+.hola p + p { margin-top: 0; }
+.hola b { color: var(--text); font-weight: 600; }
+.hola .saludo { font: 400 1.5em/1 Inst, Georgia, serif; color: var(--text); }
+
+/* Encabezado de sección centrado con subtítulo en cursiva */
+.seccion { padding-top: clamp(56px, 8vw, 96px); }
+.cab { text-align: center; border-top: 1px solid var(--soft); padding-top: 24px; margin-bottom: clamp(26px, 3.5vw, 40px); }
+.cab h2 { font: 400 clamp(30px, 2.8vw, 38px)/1 Inst, Georgia, serif; text-transform: uppercase; letter-spacing: .02em; }
+.cab p { font-style: italic; color: var(--muted); margin-top: 8px; }
+
+/* Fila de cuatro tarjetas separadas por filetes */
+.fila { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fila { column-gap: clamp(28px, 3vw, 40px); }
+.c { position: relative; display: flex; flex-direction: column; }
+.c + .c::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(clamp(28px, 3vw, 40px) / -2); border-left: 1px solid var(--soft); }
+.c-arte { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 16px; }
+.c h3 { font: 400 clamp(21px, 1.75vw, 24px)/1.2 Gara, Georgia, serif; margin: 8px 0; }
+.c p { font-size: 16px; line-height: 1.5; color: var(--muted); }
+div.c-arte { position: relative; overflow: hidden; display: grid; place-items: center; }
+.c-arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arte-tipo { background: var(--tipo); color: #F1ECE2; font: 400 clamp(60px, 6vw, 84px)/1 Inst, Georgia, serif; }
+.arte-globo { background: #F2B04B; }
+.arte-globo img { width: 100%; height: 70%; margin: auto; object-fit: contain; }
+.iconos { display: flex; gap: 6px; margin-top: auto; padding-top: 16px; }
+.iconos a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--soft); border-radius: 50%; transition: border-color .25s; }
+.iconos a:hover { border-color: var(--text); }
+.mas { margin-top: auto; padding-top: 16px; font: 600 13px Montserrat, system-ui, sans-serif; color: var(--rojo-txt); text-decoration: none; }
+.mas:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Conóceme: foto en marco de color y texto en negativo */
+.conoce { margin-top: clamp(64px, 9vw, 110px); }
+.foto { position: relative; min-height: 470px; background: #F2B04B; }
+.foto img { left: 7%; top: 8%; width: 86%; height: 92%; object-position: 50% 28%; border: 6px solid #111; border-bottom: 0; }
+.conoce .titulo { font-size: clamp(36px, 3.4vw, 50px); }
+.habitos { list-style: none; margin-top: 22px; max-width: 30em; }
+.habitos li { padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--panel-text) 22%, transparent); font-size: 17px; line-height: 1.5; color: var(--panel-muted); }
+.habitos b { color: var(--panel-text); font-weight: 600; }
+
+/* La tesis: texto centrado y el speckle al lado, en blanco */
+.tesis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; margin-top: clamp(64px, 9vw, 110px); }
+.tesis-txt { text-align: center; padding: 0 clamp(0px, 2vw, 30px); }
+.tesis-txt p { color: var(--muted); }
+.tesis figure { margin: 0; }
+.tesis figure img { width: 100%; height: clamp(320px, 36vw, 480px); object-fit: cover; }
+figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(--faint); margin-top: 8px; }
+
+/* Contacto */
+.tipos a { display: flex; flex-direction: column; gap: 6px; height: 100%; text-decoration: none; }
+.tipos b { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.05; }
+.tipos span { font-size: 16px; line-height: 1.5; color: var(--muted); }
+.tipos i { margin-top: auto; padding-top: 10px; font-style: normal; color: var(--rojo-txt); font-family: Montserrat, system-ui, sans-serif; transition: transform .25s cubic-bezier(.4, 0, .2, 1); }
+.tipos a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.tipos a:hover i { transform: translate(3px, -3px); }
+.contacto-pie { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px 48px; align-items: end; margin-top: clamp(32px, 4vw, 48px); padding-top: 20px; border-top: 1px solid var(--soft); }
+.contacto-pie .redes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+.directo { font-size: 17px; color: var(--muted); }
+.directo a { color: var(--text); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 4px; }
+.redes { list-style: none; }
+.redes a { display: grid; grid-template-columns: 20px auto 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--soft); text-decoration: none; font-size: 16px; }
+.redes b { font: 600 14px Montserrat, system-ui, sans-serif; }
+.redes span { font-size: 15px; color: var(--faint); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.redes i { font-style: normal; color: var(--rojo-txt); transition: transform .25s cubic-bezier(.4, 0, .2, 1); }
+.redes a:hover i { transform: translate(3px, -3px); }
+.redes a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Pie negro */
+.pie { background: var(--pie); color: #F1ECE2; margin-top: clamp(64px, 9vw, 110px); }
+[data-theme="dark"] .pie { border-top: 1px solid var(--soft); }
+.pie .w { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-top: 34px; padding-bottom: 34px; }
+.pie-logo { font-size: 32px; }
+.pie .portafolio { font: 600 14px Montserrat, system-ui, sans-serif; text-decoration: none; }
+.pie .portafolio span { color: #FF6B5E; }
+.pie .portafolio:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pie .copy { font: 600 12px Montserrat, system-ui, sans-serif; color: #A9A49B; }
+.footer-socials { display: flex; gap: 6px; }
+.footer-socials a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #3A3D45; border-radius: 50%; }
+.footer-socials a:hover { border-color: #F1ECE2; }
+
+/* Página de marcas: carta firmada con ficha, como /sponsors de Pelado Nerd y /negocios de CuriosaMente.
+   En el DOM va primero el título: así en móvil se lee la oferta antes que la ficha. */
+.carta-grid { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 680px); grid-template-areas: "ficha cabeza" "ficha carta";
+  column-gap: clamp(40px, 6vw, 104px); justify-content: center; align-items: start; padding-top: clamp(40px, 7vh, 80px); }
+.carta-cabeza { grid-area: cabeza; max-width: 760px; }
+.ficha { grid-area: ficha; position: sticky; top: 80px; }
+.carta { grid-area: carta; max-width: 700px; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.65; }
+.ficha img { display: block; width: 100%; height: clamp(150px, calc(100vh - 560px), 412px); object-fit: cover; object-position: 50% 30%; border: 6px solid #111; background: #F2B04B; }
+.ficha-nombre { font-size: clamp(32px, 2.6vw, 40px); line-height: 1; margin-top: 18px; }
+.ficha-rol { margin-top: 8px; }
+.ficha .redes { margin-top: 16px; }
+.ficha .pill { width: 100%; margin-top: 22px; padding: 12px 20px; }
+.ficha-nota { margin-top: 10px; font-size: 15px; font-style: italic; color: var(--faint); }
+.carta-titulo { font: 400 clamp(46px, 5.4vw, 80px)/1 Inst, Georgia, serif; text-transform: uppercase; margin: 14px 0 18px; text-wrap: balance; }
+.carta-valor { font-style: italic; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; color: var(--muted); margin-bottom: 34px; }
+.carta-hola { font-size: clamp(32px, 2.8vw, 40px); line-height: 1.1; margin-bottom: 10px; }
+.carta h2 { font: 400 clamp(30px, 2.6vw, 38px)/1.05 Inst, Georgia, serif; margin: clamp(44px, 6.5vh, 64px) 0 14px; }
+.carta h2.regla { padding-top: 18px; border-top: 1px solid var(--rule); }
+.carta p + p { margin-top: 14px; }
+.carta a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.carta ul, .carta ol { padding-left: 1.4em; }
+.carta li { padding-left: .35em; margin: 10px 0; }
+.carta li::marker { color: var(--faint); }
+.carta .no-acepto li::marker { content: "✕"; color: var(--rojo); }
+.formatos-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 30px; margin-top: 22px; }
+.formatos-lista dt { font-size: clamp(26px, 2.2vw, 32px); line-height: 1.05; margin-bottom: 6px; }
+.formatos-lista dd { color: var(--muted); font-size: 17px; line-height: 1.5; }
+.formatos-lista + p { margin-top: 24px; }
+.carta .carta-fin { margin-top: 34px; }
+.firma { font-size: clamp(46px, 4.2vw, 64px); line-height: 1; margin-top: 36px; }
+.carta .otros { margin-top: 34px; color: var(--muted); font-size: 17px; }
+
+/* Adaptativo */
+@media (max-width: 1100px) {
+  .fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+  .c + .c::before { display: none; }
+  .carta { margin-top: 36px; }
+  .carta-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cabeza" "ficha" "carta"; justify-content: stretch; padding-top: clamp(24px, 4vh, 40px); }
+  .carta-valor { margin-bottom: 22px; }
+  .ficha { position: static; display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; max-width: 560px; }
+  .ficha img { width: 76px; height: 76px; border-radius: 50%; border-width: 3px; grid-row: 1 / span 2; }
+  .ficha-nombre { margin-top: 0; font-size: 30px; }
+  .ficha-nombre, .ficha-rol { grid-column: 2; }
+  .ficha .redes, .ficha .pill, .ficha-nota { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .menu-toggle { display: grid; }
+  #main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--rule); display: none; }
+  #main-nav.abierto { display: block; }
+  #main-nav ul { flex-direction: column; gap: 0; padding: 4px clamp(20px, 4vw, 48px) 14px; }
+  #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; }
+  .partido, .tesis { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .hero-arte { aspect-ratio: 4 / 3; order: -1; }
+  .foto { min-height: 0; aspect-ratio: 1; max-height: 520px; }
+  .tesis figure { order: -1; }
+  .hola { columns: 1; }
+  .hola p + p { margin-top: 16px; }
+  .contacto-pie { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fila, .formatos-lista { grid-template-columns: minmax(0, 1fr); }
+  .contacto-pie .redes { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 40px 22px; }
+  .hero-arte figcaption { font-size: 13px; padding: 28px 16px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="mast" role="banner">
+  <div class="w">
+    <a href="../" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
+    <p class="lema">Física, matemáticas, IA y código. Una idea a la vez.</p>
+  </div>
+</header>
+<div id="site-header">
+  <div class="w">
+    <div class="barra">
+      <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Abrir o cerrar menú de navegación" aria-expanded="false" aria-controls="main-nav" type="button">
+        <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>Menú
+      </button>
+      <nav id="main-nav" aria-label="Menú principal">
+        <ul>
+          <li><a href="../#conoceme">Conóceme</a></li>
+          <li><a href="../#temas">Temas</a></li>
+          <li><a href="../#tesis">Tesis</a></li>
+          <li><a href="../#proyectos">Proyectos</a></li>
+          <li><a href="../#contacto">Contacto</a></li>
+          <li><a href="./" aria-current="page">Marcas</a></li>
+          <li><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema" type="button">
+        <svg aria-hidden="true" class="theme-icon" width="18" height="18" viewBox="0 0 24 24">
+          <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="moon-bite" cx="18" cy="6" r="6.5" fill="#000"/></mask>
+          <circle class="sun-core" cx="12" cy="12" r="8.5" fill="currentColor" mask="url(#moon-cut)"/>
+          <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4" transform="rotate(0 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(45 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(90 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(135 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(180 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(225 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(270 12 12)"/><line x1="12" y1="2" x2="12" y2="4" transform="rotate(315 12 12)"/></g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="w">
+    <div class="carta-grid">
+      <header class="carta-cabeza">
+        <span class="k">Patrocinios · Página pública</span>
+        <h1 class="carta-titulo">Patrocina mis videos</h1>
+        <p class="carta-valor">Soy Roberto Estrada, divulgador de ciencia. Cuento física, matemáticas, IA y programación en videos cortos en @robertoestradah. Si tu marca tiene que ver con esos temas, puede acompañar alguno.</p>
+      </header>
+
+      <aside class="ficha" aria-label="Quién soy">
+        <img src="../assets/foto-grande.jpg" alt="Roberto Estrada" width="560" height="560">
+        <p class="ficha-nombre serif">Roberto Estrada<b class="punto">.</b></p>
+        <p class="ficha-rol meta">Divulgador de ciencia · México</p>
+        <ul class="redes"><li><a href="https://www.instagram.com/robertoestradah/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.tiktok.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.youtube.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li></ul>
+        <a href="mailto:robertohernandezestrd@gmail.com?subject=Patrocinio&amp;body=Hola%2C%20Roberto%3A%0A%0AMarca%3A%0AQu%C3%A9%20hace%20tu%20marca%20y%20con%20qu%C3%A9%20tema%20de%20ciencia%20tiene%20que%20ver%3A%0AQu%C3%A9%20te%20interesa%20%28integraci%C3%B3n%2C%20video%20o%20serie%20patrocinada%29%3A%0AFechas%3A%0APresupuesto%3A%0A" class="pill pill-solid">Escríbeme</a>
+        <p class="ficha-nota">Cada patrocinio se acuerda por correo.</p>
+      </aside>
+
+      <article class="carta">
+        <p class="carta-hola serif">Hola<b class="punto">.</b></p>
+        <p>Gracias por interesarte en patrocinar mis videos. Esta página es pública a propósito: la pueden leer las marcas y también quien me sigue. Así todos saben cómo funciona un patrocinio en este canal.</p>
+
+        <h2>Qué hago</h2>
+        <p>Divulgo ciencia. Cada video gira en torno a una pregunta de física, matemáticas, IA o programación y dura entre 30 segundos y poco más de un minuto. Escribo cada guion y reviso cada cifra contra su fuente. Las animaciones las hago con código.</p>
+        <p>Estudié física y curso la maestría en Ciencias Computacionales, con una tesis sobre redes neuronales que resuelven ecuaciones de la física. En octubre de 2026 la presenté en un póster en el Congreso Nacional de Física, y doy clases de programación y matemáticas. Mi trayectoria completa está en mi <a href="https://robertoestradah.github.io/Portafolio/">portafolio</a>.</p>
+
+        <h2>Cómo puede aparecer tu marca</h2>
+        <dl class="formatos-lista">
+          <div><dt class="serif">Integración</dt><dd>Una mención corta dentro de un video, cuando tu producto tiene que ver con lo que explico.</dd></div>
+          <div><dt class="serif">Video patrocinado</dt><dd>Tu marca acompaña un video completo sobre un tema de ciencia cercano a lo que hace.</dd></div>
+          <div><dt class="serif">Serie patrocinada</dt><dd>Tu marca acompaña varios videos sobre un mismo tema, contado con calma.</dd></div>
+        </dl>
+        <p>Puedes proponer un tema. El enfoque y el guion son míos, como en cualquier otro video del canal.</p>
+
+        <h2>Cómo funciona</h2>
+        <ol>
+          <li>Me escribes qué hace tu marca, qué te interesa, tus fechas y tu presupuesto, y acordamos el precio.</li>
+          <li>Busco en qué video encaja tu marca, o un tema que tenga sentido para los dos.</li>
+          <li>Te mando el guion de la parte que habla de tu marca para que la revises.</li>
+          <li>Publico el video en mi canal, marcado como patrocinado.</li>
+        </ol>
+
+        <h2 class="regla">Mis condiciones</h2>
+        <ul>
+          <li>El patrocinio se dice en el video y en la descripción.</li>
+          <li>Tu marca no decide qué explico ni cómo lo explico.</li>
+          <li>Lo que digo de tu producto tiene que ser cierto. Si no lo es, no lo digo.</li>
+          <li>Las cifras de la marca también se revisan contra su fuente.</li>
+        </ul>
+        <p>Y no acepto patrocinios de:</p>
+        <ul class="no-acepto">
+          <li>Apuestas y casinos.</li>
+          <li>Criptomonedas, NFT y promesas de inversión.</li>
+          <li>Productos milagro o de salud sin evidencia.</li>
+          <li>Política partidista.</li>
+        </ul>
+
+        <p class="carta-fin">Si estás de acuerdo con todo esto, <a href="mailto:robertohernandezestrd@gmail.com?subject=Patrocinio&amp;body=Hola%2C%20Roberto%3A%0A%0AMarca%3A%0AQu%C3%A9%20hace%20tu%20marca%20y%20con%20qu%C3%A9%20tema%20de%20ciencia%20tiene%20que%20ver%3A%0AQu%C3%A9%20te%20interesa%20%28integraci%C3%B3n%2C%20video%20o%20serie%20patrocinada%29%3A%0AFechas%3A%0APresupuesto%3A%0A">escríbeme</a> y vemos en qué video encaja tu marca.</p>
+        <p class="firma serif">Roberto<b class="punto">.</b></p>
+        <p class="otros">¿Vienes por otra cosa? <a href="../#contacto">Charlas, prensa o ideas de video</a>, o escribe directo a <a href="mailto:robertohernandezestrd@gmail.com">robertohernandezestrd@gmail.com</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="pie" role="contentinfo">
+  <div class="w">
+    <span class="pie-logo serif">Roberto Estrada<b class="punto">.</b></span>
+    <a class="portafolio" href="https://robertoestradah.github.io/Portafolio/">¿Buscas mi trabajo en datos? Ver portafolio <span aria-hidden="true">→</span></a>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/robertoestradah/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+      <a href="https://www.tiktok.com/@robertoestradah" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a href="https://www.youtube.com/@robertoestradah" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    </div>
+    <span class="copy">© 2026 Roberto Estrada</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var r = document.documentElement;
+    var tema = document.getElementById("theme-toggle");
+    tema.setAttribute("aria-pressed", r.getAttribute("data-theme") === "dark");
+    tema.addEventListener("click", function () {
+      var t = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      r.setAttribute("data-theme", t); tema.setAttribute("aria-pressed", t === "dark");
+      try { localStorage.setItem("theme", t); } catch (e) {}
+    });
+
+    var menu = document.getElementById("menu-toggle"), nav = document.getElementById("main-nav");
+    function cerrar() { nav.classList.remove("abierto"); menu.setAttribute("aria-expanded", "false"); }
+    menu.addEventListener("click", function () {
+      var abre = !nav.classList.contains("abierto");
+      nav.classList.toggle("abierto", abre); menu.setAttribute("aria-expanded", abre);
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) cerrar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("abierto")) { cerrar(); menu.focus(); } });
+    document.addEventListener("click", function (e) { if (!e.target.closest("#site-header")) cerrar(); });
+
+    // Menú: marca la sección visible
+    var enlaces = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        enlaces.forEach(function (a) { if (a.getAttribute("href") === "#" + en.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    enlaces.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  })();
+</script>
+</body>
+</html>
