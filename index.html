@@ -25,7 +25,7 @@
 [data-theme="dark"] { --bg: #0A0908; --bg-alt: #121110; --card: #171614; --text: #EDE9E2; --muted: #B5B1AA; --faint: #8A8884; --rule: #EDE9E2; --soft: #2C2A27;
   --rojo: #E8293B; --inv-bg: #EDE9E2; --inv-text: #0A0908; color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 3px); }
 body { color: var(--text); font: 400 17px/1.6 Montserrat, system-ui, sans-serif; }
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; background: url(assets/grano.png); mix-blend-mode: overlay; opacity: .22; }
 a { color: inherit; }
@@ -62,23 +62,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* Secciones (mismo ritmo que el portafolio: título, entrada y contenido; alternas con fondo) */
-.section { padding: clamp(56px, 8vw, 104px) 0; }
+.section { padding: clamp(36px, 5vh, 64px) 0; }
 .section-alt { background: var(--bg-alt); }
-.section-head { border-top: 3px solid var(--rule); padding-top: 14px; margin-bottom: clamp(28px, 4vw, 44px); }
+.section-head { border-top: 3px solid var(--rule); padding-top: 14px; margin-bottom: clamp(20px, 3.5vh, 36px); }
 .section-head .mono { display: block; }
-.section-title { font-size: clamp(44px, 6.4vw, 84px); margin: 18px 0 14px; }
+.section-title { font-size: clamp(40px, min(6vw, 7.5vh), 80px); margin: 12px 0 10px; }
 .section-title em { font-style: normal; color: var(--rojo); }
-.section-lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 40em; }
+.section-lead { font-size: clamp(16px, 1.4vw, 19px); color: var(--muted); max-width: 46em; }
 
 /* Inicio */
-.hero { padding: clamp(36px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hero { display: flex; flex-direction: column; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; align-content: center; width: 100%; flex: 1; padding-top: clamp(28px, 5vh, 64px); padding-bottom: clamp(28px, 5vh, 64px); }
 .hero-badge { display: inline-block; padding: 6px 10px; border: 1px solid var(--rule); color: var(--text); }
-.hero-name { font-size: clamp(56px, 8.6vw, 124px); margin: 22px 0 22px; }
+.hero-name { font-size: clamp(52px, min(8.6vw, 12.5vh), 124px); margin: clamp(14px, 2.4vh, 22px) 0; }
 .hero-name em { font-style: normal; color: var(--rojo); }
 .hero-role { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); max-width: 32em; }
 .hero-role strong { color: var(--text); font-weight: 600; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 3.2vh, 30px); }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font-weight: 600; font-size: 15px; text-decoration: none; border: 2px solid var(--text);
   transition: background-color .25s cubic-bezier(.4, 0, .2, 1), color .25s cubic-bezier(.4, 0, .2, 1); }
 .btn-primary { background: var(--text); color: var(--bg); }
@@ -86,7 +86,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .btn-secondary:hover { background: var(--text); color: var(--bg); }
 .btn-ghost { border-color: transparent; padding-left: 6px; padding-right: 6px; text-decoration: underline; text-underline-offset: 5px; }
 .hero-image { margin: 0; }
-.hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header-h) - 190px); object-fit: cover; object-position: 50% 30%; }
 .hero-image figcaption { margin-top: 10px; }
 
 /* Cinta de temas (como la cinta de tecnologías del portafolio) */
@@ -101,26 +101,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 @keyframes cinta { to { transform: translateX(-50%); } }
 
 /* Canales (como Proyectos): una destacada a lo ancho y las demás en dos columnas */
-.canales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.canales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
 .canal { background: var(--card); border: 1px solid var(--soft); display: flex; flex-direction: column; }
 .canal--destacado { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.arte { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0A0908; }
+.arte { position: relative; height: clamp(100px, 15vh, 150px); flex: none; overflow: hidden; background: #0A0908; }
 .canal--destacado .arte { aspect-ratio: auto; min-height: 100%; }
 .arte img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .arte--globo { background: #0E2138; }
 .arte--globo img { position: absolute; inset: 0; margin: auto; width: auto; height: 74%; object-fit: contain; }
-.arte--tipo { display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: #EDE9E2; min-height: 280px; }
-.arte--tipo .anton { font-size: clamp(52px, 6vw, 84px); }
+.arte--tipo { display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px; color: #EDE9E2; }
+.arte--tipo .anton { font-size: clamp(36px, min(3.4vw, 5.4vh), 54px); }
 .arte--tipo b { color: #E8293B; font-weight: 400; }
 .arte--tipo .mono { color: #8A8884; }
-.canal-cuerpo { padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; flex: 1; }
+.canal-cuerpo { padding: clamp(18px, 2vw, 24px); display: flex; flex-direction: column; flex: 1; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { border: 1px solid var(--soft); padding: 3px 8px; }
-.canal h3 { font-size: clamp(36px, 4vw, 52px); margin: 16px 0 12px; }
-.lema { font-size: clamp(18px, 1.7vw, 21px); font-weight: 600; line-height: 1.35; }
-.canal-cuerpo p + p { margin-top: 10px; color: var(--muted); }
+.canal h3 { font-size: clamp(28px, min(2.4vw, 4.2vh), 36px); margin: 10px 0 6px; white-space: nowrap; }
+.lema { font-size: clamp(16px, 1.3vw, 18px); font-weight: 600; line-height: 1.35; }
+.canal-cuerpo p + p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .redes { list-style: none; border-top: 1px solid var(--rule); margin-top: auto; padding-top: 0; }
-.canal-cuerpo > p:last-of-type { margin-bottom: 24px; }
+.canal-cuerpo > p:last-of-type { margin-bottom: 18px; }
+.iconos { display: flex; gap: 8px; margin-top: auto; }
+.iconos a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--soft); background: var(--bg); transition: border-color .25s, transform .25s cubic-bezier(.4, 0, .2, 1); }
+.iconos a:hover { border-color: var(--text); transform: translateY(-2px); }
 .redes a { display: grid; grid-template-columns: 22px auto 1fr auto; gap: 14px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .redes b { font-weight: 600; }
 .redes span { font: 400 13px Plex, ui-monospace, Consolas, monospace; color: var(--faint); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -136,7 +139,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .about-aside dl div { padding: 12px 0; border-bottom: 1px solid var(--soft); }
 .about-aside dt { margin-bottom: 4px; }
 .about-aside dd { font-weight: 600; }
-.habitos { list-style: none; counter-reset: h; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(36px, 5vw, 56px); }
+.habitos { list-style: none; counter-reset: h; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(24px, 4vh, 48px); }
 .habitos li { border-top: 3px solid var(--rule); padding-top: 14px; counter-increment: h; }
 .habitos li::before { content: "0" counter(h); font: 400 12px Plex, ui-monospace, monospace; letter-spacing: .1em; color: var(--rojo); }
 .habitos h4 { font-size: 20px; line-height: 1.25; margin: 10px 0 8px; }
@@ -154,9 +157,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .contacto .mail:hover { color: var(--rojo); }
 .contacto .redes { margin-top: 0; }
 
+/* Contacto y cierre al portafolio forman la última pantalla */
+.final { padding-bottom: 0; }
+.final-cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: clamp(40px, 6vh, 72px); }
+
 /* Cierre y pie */
 .cierre { background: var(--inv-bg); color: var(--inv-text); }
-.cierre .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: clamp(36px, 5vw, 56px); padding-bottom: clamp(36px, 5vw, 56px); }
+.cierre .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: clamp(24px, 4.5vh, 56px); padding-bottom: clamp(24px, 4.5vh, 56px); }
 .cierre p { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.02; }
 .cierre a { display: inline-flex; gap: 12px; align-items: center; padding: 15px 24px; border: 2px solid var(--inv-text); text-decoration: none; font-weight: 600; transition: background-color .25s, color .25s; }
 .cierre a:hover { background: var(--inv-text); color: var(--inv-bg); }
@@ -177,6 +184,9 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
   #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; color: var(--text); }
   .header-tools { margin-left: auto; }
   .temas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .canales { grid-template-columns: minmax(0, 1fr); }
+  .canal { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .arte { height: auto; min-height: 220px; }
 }
 @media (max-width: 900px) {
   .hero-inner, .about, .contacto, .canal--destacado { grid-template-columns: minmax(0, 1fr); }
@@ -185,7 +195,8 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
   .habitos { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .canales { grid-template-columns: minmax(0, 1fr); }
+  .canal { display: flex; flex-direction: column; }
+  .arte { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .about-aside { border-left: 0; padding-left: 0; border-top: 3px solid var(--rule); padding-top: 8px; }
 }
 @media (max-width: 600px) {
@@ -194,12 +205,41 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
   .cinta li { font-size: 20px; padding: 10px 16px; }
   .cinta li::after { margin-left: 32px; }
 }
+/* Una sección por pantalla en escritorio: cada una ocupa el alto visible y su contenido queda centrado */
+@media (min-width: 1101px) and (min-height: 600px) {
+  .hero, .pantalla { min-height: calc(100svh - var(--header-h) - 3px); }
+  .pantalla { display: flex; flex-direction: column; justify-content: center; }
+  .pantalla > .inner { width: 100%; }
+  .temas { counter-reset: t; }
+  .temas li { counter-increment: t; min-height: clamp(220px, 38vh, 360px); display: flex; flex-direction: column; padding: 26px 22px; }
+  .temas li::after { content: "0" counter(t); margin-top: auto; padding-top: 20px; font-family: Anton, sans-serif; font-size: clamp(48px, 7vh, 80px); line-height: 1; color: var(--rojo); }
+  .temas h3 { font-size: clamp(24px, min(1.8vw, 4.4vh), 32px); }
+  .temas p { font-size: 16px; }
+}
+/* Laptops de pantalla baja: más compacto para que cada sección siga cabiendo */
+@media (min-width: 901px) and (max-height: 680px) {
+  .tags, #canales .section-lead { display: none; }
+  .canal h3 { margin-top: 0; }
+  .section-head { margin-bottom: 16px; }
+  .about-hello { font-size: 20px; }
+  .about p + p { margin-top: 8px; font-size: 15px; }
+  .about-aside dl div { padding: 6px 0; }
+  .habitos { margin-top: 18px; }
+  .habitos h4 { margin: 4px 0 2px; font-size: 17px; }
+  .habitos p { font-size: 14px; }
+  .final-cuerpo { padding-bottom: 24px; }
+}
+@media (min-width: 1101px) and (min-height: 700px) {
+  html { scroll-snap-type: y proximity; }
+  .hero, .pantalla { scroll-snap-align: start; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .cinta-pista { animation: none; }
+  .cinta-pista { animation: none; width: auto; }
   .cinta-pista ul + ul, .cinta .icon-btn { display: none; }
-  .cinta-vista { overflow-x: auto; }
+  .cinta-vista { -webkit-mask-image: none; mask-image: none; }
+  .cinta ul { flex-wrap: wrap; justify-content: center; }
 }
 </style>
 </head>
@@ -252,31 +292,30 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
         <figcaption class="mono">Roberto Estrada · Físico computacional · México</figcaption>
       </figure>
     </div>
+    <div class="cinta" id="cinta">
+      <div class="cinta-vista"><div class="cinta-pista"><ul aria-label="Temas"><li>Física</li><li>Matemáticas</li><li>Inteligencia artificial</li><li>Programación</li><li>Óptica</li><li>Probabilidad</li><li>Mapas</li><li>Historia de la ciencia</li><li>Datos</li><li>Curiosidades</li></ul><ul aria-hidden="true"><li>Física</li><li>Matemáticas</li><li>Inteligencia artificial</li><li>Programación</li><li>Óptica</li><li>Probabilidad</li><li>Mapas</li><li>Historia de la ciencia</li><li>Datos</li><li>Curiosidades</li></ul></div></div>
+      <button type="button" class="icon-btn" id="cinta-pausa" aria-pressed="false" aria-label="Pausar la cinta de temas" title="Pausar">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
+      </button>
+    </div>
   </section>
 
-  <div class="cinta" id="cinta">
-    <div class="cinta-vista"><div class="cinta-pista"><ul aria-label="Temas"><li>Física</li><li>Matemáticas</li><li>Inteligencia artificial</li><li>Programación</li><li>Óptica</li><li>Probabilidad</li><li>Mapas</li><li>Historia de la ciencia</li><li>Datos</li><li>Curiosidades</li></ul><ul aria-hidden="true"><li>Física</li><li>Matemáticas</li><li>Inteligencia artificial</li><li>Programación</li><li>Óptica</li><li>Probabilidad</li><li>Mapas</li><li>Historia de la ciencia</li><li>Datos</li><li>Curiosidades</li></ul></div></div>
-    <button type="button" class="icon-btn" id="cinta-pausa" aria-pressed="false" aria-label="Pausar la cinta de temas" title="Pausar">
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
-    </button>
-  </div>
-
-  <section id="canales" class="section section-alt">
+  <section id="canales" class="section section-alt pantalla">
     <div class="inner">
       <div class="section-head">
         <span class="mono">01 · Canales</span>
         <h2 class="section-title anton">Mis <em>canales</em></h2>
-        <p class="section-lead">Tres formas de contar: la ciencia que estudio, las curiosidades del mundo y un poco de humor.</p>
+        <p class="section-lead">Tres formas de contar: ciencia, curiosidades del mundo y un poco de humor.</p>
       </div>
       <div class="canales">
-      <article class="canal canal--destacado" id="canal-roberto" aria-labelledby="t-canal-roberto">
+      <article class="canal" id="canal-roberto" aria-labelledby="t-canal-roberto">
         <div class="arte arte--tipo" aria-hidden="true"><span class="anton">Roberto<br>Estrada<b>.</b></span><span class="mono">@robertoestradah</span></div>
         <div class="canal-cuerpo">
           <div class="tags mono"><span>Mi canal</span><span>Física</span><span>IA</span></div>
           <h3 id="t-canal-roberto" class="anton">Roberto Estrada.</h3>
           <p class="lema">La ciencia que estudio, contada en corto.</p>
-          <p>Videos a cámara y animados sobre física, matemáticas, IA y programación. Tomo una idea que parece de libro y la cuento como se la contaría a un amigo.</p>
-          <ul class="redes"><li><a href="https://www.instagram.com/robertoestradah/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.tiktok.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.youtube.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li></ul>
+          <p>Videos a cámara y animados. Tomo una idea que parece de libro y la cuento como a un amigo.</p>
+          <div class="iconos"><a href="https://www.instagram.com/robertoestradah/" target="_blank" rel="noopener noreferrer" aria-label="Roberto Estrada. en Instagram: @robertoestradah" title="Instagram · @robertoestradah"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@robertoestradah" target="_blank" rel="noopener noreferrer" aria-label="Roberto Estrada. en TikTok: @robertoestradah" title="TikTok · @robertoestradah"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@robertoestradah" target="_blank" rel="noopener noreferrer" aria-label="Roberto Estrada. en YouTube: @robertoestradah" title="YouTube · @robertoestradah"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div>
         </div>
       </article>
       <article class="canal" id="canal-globo" aria-labelledby="t-canal-globo">
@@ -285,8 +324,8 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
           <div class="tags mono"><span>Curiosidades</span><span>Mapas</span></div>
           <h3 id="t-canal-globo" class="anton">El Globo Curioso</h3>
           <p class="lema">El mundo explicado en un minuto.</p>
-          <p>Historias raras de México y del mundo, contadas con mapas y datos. Cada video abre con una pregunta y la contesta antes de que termine.</p>
-          <ul class="redes"><li><a href="https://www.instagram.com/elglobocuriosooficial/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><span>@elglobocuriosooficial</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.tiktok.com/@elglobocurioso" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><span>@elglobocurioso</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.youtube.com/@ElGloboCurioso_Oficial" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>@ElGloboCurioso_Oficial</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.facebook.com/elglobocuriosooficial" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0866FF"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><b>Facebook</b><span>El Globo Curioso</span><i aria-hidden="true">↗</i></a></li></ul>
+          <p>Historias raras de México y del mundo, con mapas y datos. Una pregunta por video.</p>
+          <div class="iconos"><a href="https://www.instagram.com/elglobocuriosooficial/" target="_blank" rel="noopener noreferrer" aria-label="El Globo Curioso en Instagram: @elglobocuriosooficial" title="Instagram · @elglobocuriosooficial"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@elglobocurioso" target="_blank" rel="noopener noreferrer" aria-label="El Globo Curioso en TikTok: @elglobocurioso" title="TikTok · @elglobocurioso"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@ElGloboCurioso_Oficial" target="_blank" rel="noopener noreferrer" aria-label="El Globo Curioso en YouTube: @ElGloboCurioso_Oficial" title="YouTube · @ElGloboCurioso_Oficial"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/elglobocuriosooficial" target="_blank" rel="noopener noreferrer" aria-label="El Globo Curioso en Facebook: El Globo Curioso" title="Facebook · El Globo Curioso"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#0866FF"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
         </div>
       </article>
       <article class="canal" id="canal-bolita" aria-labelledby="t-canal-bolita">
@@ -295,15 +334,15 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
           <div class="tags mono"><span>Humor</span><span>Animación</span></div>
           <h3 id="t-canal-bolita" class="anton">La Bolita</h3>
           <p class="lema">Todo les sale mal, pero juntos.</p>
-          <p>Frijol y su bolita de amigos en cortos de unos 30 segundos, sin diálogo. Animación 3D con aspecto de plastilina.</p>
-          <ul class="redes"><li><a href="https://www.instagram.com/frijolylabolita/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><span>@frijolylabolita</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.youtube.com/@frijolylabolita" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>@frijolylabolita</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.facebook.com/frijolylabolita" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0866FF"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><b>Facebook</b><span>@frijolylabolita</span><i aria-hidden="true">↗</i></a></li></ul>
+          <p>Frijol y su bolita de amigos en cortos de 30 segundos, sin diálogo, con aspecto de plastilina.</p>
+          <div class="iconos"><a href="https://www.instagram.com/frijolylabolita/" target="_blank" rel="noopener noreferrer" aria-label="La Bolita en Instagram: @frijolylabolita" title="Instagram · @frijolylabolita"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.youtube.com/@frijolylabolita" target="_blank" rel="noopener noreferrer" aria-label="La Bolita en YouTube: @frijolylabolita" title="YouTube · @frijolylabolita"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/frijolylabolita" target="_blank" rel="noopener noreferrer" aria-label="La Bolita en Facebook: @frijolylabolita" title="Facebook · @frijolylabolita"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#0866FF"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
         </div>
       </article>
       </div>
     </div>
   </section>
 
-  <section id="sobre-mi" class="section">
+  <section id="sobre-mi" class="section pantalla">
     <div class="inner">
       <div class="section-head">
         <span class="mono">02 · Sobre mí</span>
@@ -331,7 +370,7 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
     </div>
   </section>
 
-  <section id="temas" class="section section-alt">
+  <section id="temas" class="section section-alt pantalla">
     <div class="inner">
       <div class="section-head">
         <span class="mono">03 · Temas</span>
@@ -346,8 +385,8 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
     </div>
   </section>
 
-  <section id="contacto" class="section">
-    <div class="inner">
+  <section id="contacto" class="section pantalla final">
+    <div class="inner final-cuerpo">
       <div class="section-head">
         <span class="mono">04 · Contacto</span>
         <h2 class="section-title anton">Hablemos de <em>ciencia</em></h2>
@@ -360,15 +399,14 @@ footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 2
         <ul class="redes"><li><a href="https://www.instagram.com/robertoestradah/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0069"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><b>Instagram</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.tiktok.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.youtube.com/@robertoestradah" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><b>YouTube</b><span>@robertoestradah</span><i aria-hidden="true">↗</i></a></li></ul>
       </div>
     </div>
+    <div class="cierre">
+      <div class="inner">
+        <p class="anton">¿Buscas mi trabajo en datos?</p>
+        <a href="https://robertoestradah.github.io/Portafolio/">Ver portafolio profesional <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 </main>
-
-<section class="cierre" aria-label="Portafolio">
-  <div class="inner">
-    <p class="anton">¿Buscas mi trabajo en datos?</p>
-    <a href="https://robertoestradah.github.io/Portafolio/">Ver portafolio profesional <span aria-hidden="true">→</span></a>
-  </div>
-</section>
 <footer role="contentinfo">
   <div class="inner">
     <span class="footer-logo anton">Roberto Estrada<b>.</b></span>
