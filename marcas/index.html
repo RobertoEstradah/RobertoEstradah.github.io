@@ -37,7 +37,7 @@
   --rojo: #FF4B3E; --rojo-txt: #FF6B5E; --panel: #17181C; --panel-text: #F1ECE2; --panel-muted: #C9C4BA; --panel-rojo: #FF6B5E;
   --pie: #07080A; --tipo: #1A1D2E; color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { color: var(--text); font: 400 19px/1.55 Gara, Georgia, serif; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -51,11 +51,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .skip:focus { left: 8px; }
 
 /* Cabecera en una sola barra fija: nombre, menú y tema */
-.logo { font-size: 27px; line-height: 1; text-decoration: none; white-space: nowrap; }
+.logo { font-size: 31px; line-height: 1; text-decoration: none; white-space: nowrap; }
 #site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
-.barra { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; align-items: center; min-height: 62px; }
-#main-nav ul { list-style: none; display: flex; gap: clamp(16px, 2.1vw, 32px); }
-#main-nav a { font: 600 13px Montserrat, system-ui, sans-serif; text-decoration: none; padding: 14px 0; }
+.barra { position: relative; display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 20px; align-items: center; min-height: 72px; }
+#main-nav { justify-self: center; }
+#main-nav ul { list-style: none; display: flex; gap: clamp(24px, 3vw, 44px); }
+#main-nav a { font: 600 15px Montserrat, system-ui, sans-serif; text-decoration: none; padding: 14px 0; }
+.solo-cel { display: none; }
 #main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 #main-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 0; cursor: pointer; color: var(--text); }
@@ -88,7 +90,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .panel .pill { border-color: color-mix(in srgb, var(--panel-text) 40%, transparent); }
 .panel .pill:hover { background: var(--panel-text); color: var(--panel); }
 .titulo { font: 400 clamp(38px, 3.9vw, 58px)/1.02 Inst, Georgia, serif; text-transform: uppercase; margin: 14px 0 18px; text-wrap: balance; }
-.hero { min-height: clamp(520px, calc(100vh - 62px), 680px); }
+.hero { min-height: clamp(520px, calc(100vh - 72px), 680px); }
 .nombre { font: 400 clamp(72px, 8.2vw, 150px)/.88 Inst, Georgia, serif; text-transform: uppercase; letter-spacing: -.005em; margin: 20px 0 24px; }
 .panel .frase { font: 400 clamp(28px, 2.4vw, 40px)/1.1 Inst, Georgia, serif; color: var(--panel-text); margin-bottom: 14px; }
 .panel p { text-wrap: balance; }
@@ -139,7 +141,53 @@ div.c-arte { position: relative; overflow: hidden; display: grid; place-items: c
 .mas { margin-top: auto; padding-top: 16px; font: 600 13px Montserrat, system-ui, sans-serif; color: var(--rojo-txt); text-decoration: none; }
 .mas:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* La tesis: texto centrado y el speckle al lado, en blanco */
+/* Lo más importante, en 2 × 2; Proyectos, en 3 */
+.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; }
+.dos .c::before { display: none; }
+.dos .c h3 { font-size: clamp(25px, 2.3vw, 32px); line-height: 1.12; margin: 10px 0; max-width: 17em; text-wrap: balance; }
+.dos .c p { font-size: 18px; }
+.dos .mas { font-size: 15px; }
+.dos .seg { left: 12px; font-size: 13px; padding: 7px 10px; }
+.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Banda del láser: la animación a todo lo ancho y la pregunta debajo */
+.laser { margin-top: clamp(64px, 9vw, 110px); }
+.cinta { position: relative; height: clamp(260px, 39vw, 560px); overflow: hidden; background: #0C0D10; }
+.cinta img, .cinta video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cinta video { opacity: 0; transition: opacity .4s cubic-bezier(.4, 0, .2, 1); }
+.cinta.movio video { opacity: 1; }
+.cinta button { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(12, 13, 16, .82); color: #F1ECE2; cursor: pointer; }
+.cinta .pausa, .cinta.viva .sigue { display: none; }
+.cinta.viva .pausa { display: block; }
+.laser-txt { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px clamp(32px, 5vw, 64px); align-items: start; padding-top: 34px; }
+.laser-txt h2 { font: 400 clamp(38px, 4vw, 58px)/1.02 Inst, Georgia, serif; text-transform: uppercase; margin-top: 12px; text-wrap: balance; }
+.laser-txt p { color: var(--muted); }
+.laser-txt .acciones { justify-content: flex-start; }
+
+/* Temas: el Explorador. Cada nombre abre lo que hay de ese tema */
+.pestanas { display: flex; justify-content: space-between; gap: 8px 24px; border-bottom: 1px solid var(--soft); margin-bottom: 34px; }
+.pestanas button { font: 400 clamp(38px, 4.1vw, 58px)/1 Inst, Georgia, serif; text-transform: uppercase; text-align: left; color: var(--faint); background: none; border: 0; border-bottom: 6px solid transparent; margin-bottom: -1px; padding: 6px 0 14px; cursor: pointer; transition: color .25s cubic-bezier(.4, 0, .2, 1), border-color .25s cubic-bezier(.4, 0, .2, 1); }
+.pestanas button:hover { color: var(--text); }
+.pestanas [aria-selected="true"] { color: var(--text); border-color: var(--c); }
+.pestanas sup { font: 600 14px/1 Montserrat, system-ui, sans-serif; vertical-align: top; margin-left: 6px; }
+.exp { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 3.6vw, 48px); align-items: start; animation: entra .3s cubic-bezier(.23, 1, .32, 1); }
+.exp[hidden] { display: none; }
+.exp + .exp { margin-top: 48px; }
+.con-js .exp + .exp { margin-top: 0; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+.exp a:not(.mas) { text-decoration: none; }
+.exp a:not(.mas):hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.guia { display: block; }
+.guia > img, .guia .c-arte { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 18px; }
+.guia h3 { font: 400 clamp(30px, 2.9vw, 40px)/1.08 Inst, Georgia, serif; margin-top: 8px; text-wrap: balance; }
+.exp-d { font-style: italic; font-size: clamp(20px, 1.6vw, 23px); line-height: 1.35; color: var(--muted); padding-bottom: 20px; }
+.otra { display: grid; grid-template-columns: clamp(110px, 12vw, 170px) minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 0; border-top: 1px solid var(--soft); }
+.otra img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.otra h3 { font: 400 clamp(20px, 1.7vw, 24px)/1.2 Gara, Georgia, serif; margin-top: 6px; text-wrap: pretty; }
+.exp-i { border-top: 1px solid var(--soft); padding-top: 20px; }
+.exp-i .mas { display: block; padding-top: 8px; font-size: 15px; }
+
+/* Texto centrado e imagen al lado: la página de error */
 .tesis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; margin-top: clamp(64px, 9vw, 110px); }
 .tesis-txt { text-align: center; padding: 0 clamp(0px, 2vw, 30px); }
 .tesis-txt p { color: var(--muted); text-wrap: balance; }
@@ -283,6 +331,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 /* Adaptativo */
 @media (max-width: 1100px) {
   .fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+  .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .c + .c::before { display: none; }
   .carta { margin-top: 36px; }
   .carta-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cabeza" "ficha" "carta"; justify-content: stretch; padding-top: clamp(24px, 4vh, 40px); }
@@ -295,7 +344,11 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 }
 @media (max-width: 1000px) {
   .menu-toggle { display: grid; }
-  #main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--rule); display: none; }
+  .barra { position: static; grid-template-columns: 1fr auto 1fr; min-height: 62px; }  /* estática: el menú se mide con la cabecera completa */
+  .logo { font-size: 27px; }
+  .porta { display: none; }
+  .solo-cel { display: block; }
+  #main-nav { justify-self: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--rule); display: none; }
   #main-nav.abierto { display: block; }
   #main-nav ul { flex-direction: column; gap: 0; padding: 4px clamp(20px, 4vw, 48px) 14px; }
   #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; }
@@ -307,6 +360,9 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .nombre { font-size: clamp(72px, 25.5vw, 118px); }
   .hero-arte { aspect-ratio: 4 / 3; order: -1; }
   .tesis figure { order: -1; }
+  .laser-txt, .exp { grid-template-columns: minmax(0, 1fr); }
+  .pestanas { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 28px; border-bottom: 0; margin-bottom: 26px; }
+  .pestanas button { justify-self: start; border-bottom-width: 4px; padding-bottom: 6px; font-size: clamp(26px, 8.4vw, 48px); }
   .hola { columns: 1; }
   .hola p + p { margin-top: 16px; }
   .contacto-pie { grid-template-columns: minmax(0, 1fr); }
@@ -324,7 +380,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -339,17 +395,16 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       <a href="../" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
       <nav id="main-nav" aria-label="Menú principal">
         <ul>
-          <li><a href="../#conoceme">Conóceme</a></li>
           <li><a href="../#temas">Temas</a></li>
-          <li><a href="../#tesis">Tesis</a></li>
           <li><a href="../#proyectos">Proyectos</a></li>
           <li><a href="../#series">Series</a></li>
-          <li><a href="../#papers">Papers</a></li>
+          <li><a href="../#papers">Investigación</a></li>
           <li><a href="../#contacto">Contacto</a></li>
-          <li><a href="./" aria-current="page">Marcas</a></li>
-          <li><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
+          <li class="solo-cel"><a href="./" aria-current="page">Marcas</a></li>
+          <li class="solo-cel"><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
         </ul>
       </nav>
+      <a class="pill porta" href="https://robertoestradah.github.io/Portafolio/">Portafolio <span aria-hidden="true">↗</span></a>
       <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema" type="button">
         <svg aria-hidden="true" class="theme-icon" width="18" height="18" viewBox="0 0 24 24">
           <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="moon-bite" cx="18" cy="6" r="6.5" fill="#000"/></mask>
@@ -476,7 +531,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       var p = v.play(); if (p) p.catch(function () {});
     }
     clips.forEach(function (c) {
-      var v = c.querySelector("video"), b = c.querySelector("button"), seg = c.querySelector(".seg"), barra = c.querySelector(".avance"), tarjeta = c.closest("li");
+      var v = c.querySelector("video"), b = c.querySelector("button"), seg = c.querySelector(".seg"), barra = c.querySelector(".avance"), tarjeta = c.closest("li, .guia");
       var nombre = b.getAttribute("aria-label");
       function pinta() {
         if (!c.classList.contains("viva")) return;
@@ -497,6 +552,35 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       });
     }, { threshold: [0, .95] });
     clips.forEach(function (c) { ioClips.observe(c); });
+
+    // Banda del láser: se repite sola mientras está a la vista; con «reducir movimiento» espera al botón
+    var cinta = document.querySelector(".cinta");
+    if (cinta) {
+      var lv = cinta.querySelector("video"), lb = cinta.querySelector("button"), quiere = solos();
+      var corre = function () { var p = lv.play(); if (p) p.catch(function () {}); };
+      lv.addEventListener("playing", function () { cinta.classList.add("viva", "movio"); lb.setAttribute("aria-label", "Pausar la animación del láser"); });
+      lv.addEventListener("pause", function () { cinta.classList.remove("viva"); lb.setAttribute("aria-label", "Reproducir la animación del láser"); });
+      lb.addEventListener("click", function () { quiere = lv.paused; if (quiere) corre(); else lv.pause(); });
+      new IntersectionObserver(function (es) { if (!es[0].isIntersecting) lv.pause(); else if (quiere) corre(); }).observe(cinta);
+    }
+
+    // Explorador de temas: un panel a la vez, con clic o con las flechas. Sin JavaScript se ven todos.
+    var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+    function abre(t) {
+      tabs.forEach(function (o) {
+        var si = o === t; o.setAttribute("aria-selected", si); o.tabIndex = si ? 0 : -1;
+        document.getElementById(o.getAttribute("aria-controls")).hidden = !si;
+      });
+    }
+    if (tabs.length) { r.classList.add("con-js"); abre(tabs[0]); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { abre(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); n = tabs[(n + tabs.length) % tabs.length]; abre(n); n.focus();
+      });
+    });
 
     // Videos: se abren en una ventana de la página. Sin JavaScript, el enlace lleva al archivo.
     document.querySelectorAll("[data-v]").forEach(function (a) {
@@ -521,8 +605,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         enlaces.forEach(function (a) { if (a.getAttribute("href") === "#" + en.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    enlaces.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
-    var inicio = document.getElementById("inicio"); if (inicio) io.observe(inicio);  // en la portada no se marca ninguna
+    document.querySelectorAll("main > section[id]").forEach(function (s) { io.observe(s); });  // en las secciones sin enlace no se marca ninguna
   })();
 </script>
 </body>
