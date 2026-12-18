@@ -154,7 +154,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .banda .k { color: var(--panel-rojo); }
 .serie { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(32px, 3.6vw, 48px); align-items: start; }
 .serie figure { margin: 0 0 22px; }
-.portada { display: grid; grid-template-columns: 38% minmax(0, 1fr); height: clamp(250px, 30vw, 430px); }
+.portada { position: relative; display: grid; grid-template-columns: 38% minmax(0, 1fr); height: clamp(250px, 30vw, 430px); }
 .portada > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 0; }
 .cielo { position: relative; display: grid; place-items: center; overflow: hidden; background: url(assets/arte/serie-mapa.jpg) 50% 50% / cover; }
 .cielo img, .cielo svg { grid-area: 1 / 1; height: auto; }
@@ -170,6 +170,20 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .serie li p { font-size: 16px; line-height: 1.45; }
 .hueco { border: 1px dashed color-mix(in srgb, var(--panel-text) 45%, transparent); display: grid; place-items: center; font-size: 52px; }
 .banda .mas { display: inline-block; padding-top: 10px; color: var(--panel-rojo); }
+
+.tapa { position: absolute; inset: 0; }
+.tapa .seg { left: 12px; font-size: 13px; padding: 7px 10px; }
+/* Ventana de video: vertical y siempre entera en la pantalla */
+.ventana { margin: auto; padding: 0; border: 0; width: min(100vw - 24px, max(300px, (100svh - 190px) * .5625)); max-height: calc(100svh - 24px); background: #0C0D10; color: #F1ECE2; overflow: auto; }
+.ventana::backdrop { background: rgba(0, 0, 0, .78); }
+.ventana form { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 6px 10px 16px; }
+.ventana h2 { font-size: 23px; line-height: 1.15; }
+.ventana button { flex: none; width: 44px; height: 44px; margin: -6px 0; background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; }
+.ventana video { display: block; width: 100%; height: auto; max-height: calc(100svh - 150px); background: #000; }
+.ventana details { padding: 12px 16px 14px; font-size: 15px; line-height: 1.5; }
+.ventana summary { font: 600 13px/1.6 Montserrat, system-ui, sans-serif; cursor: pointer; }
+.ventana details p { margin-top: 10px; color: #C9C4BA; }
+.ventana details a { color: inherit; }
 
 /* Papers: tres tarjetas montadas sobre la banda de Series, como los módulos de Quanta */
 .papers { position: relative; margin-top: -128px; }
@@ -375,7 +389,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 
   <section id="temas" class="w seccion" aria-labelledby="t-temas">
     <div class="cab"><h2 id="t-temas">Temas</h2><p>Preguntas que caben en un minuto.</p></div>
-    <ul class="fila"><li class="c"><div class="c-arte clip"><img src="assets/arte/cumple.jpg" alt="Círculo de 365 días con 23 personas unidas por sus 253 parejas; un círculo rojo marca a dos que cumplen el mismo día" width="810" height="540"><video src="assets/arte/cumple.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Matemáticas"></button></div><span class="k">Matemáticas</span><h3>¿Cuántas personas hacen falta para que dos cumplan años el mismo día?</h3><p>Con 23 ya es más probable que sí que que no: hay 253 parejas posibles.</p></li><li class="c"><div class="c-arte clip"><img src="assets/arte/zeeman.jpg" alt="Espectro de colores con una línea blanca que se abre en tres" width="810" height="540"><video src="assets/arte/zeeman.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Física"></button></div><span class="k">Física</span><h3>El efecto Zeeman: la luz que se parte con un imán</h3><p>Un campo magnético abre una línea del espectro en varias.</p></li><li class="c"><div class="c-arte clip"><img src="assets/arte/pinn.jpg" alt="Superficie ondulada en malla turquesa: una solución de la ecuación de Helmholtz" width="810" height="540"><video src="assets/arte/pinn.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: IA"></button></div><span class="k">IA</span><h3>Redes neuronales que resuelven ecuaciones de la física</h3><p>La red aprende respetando una ecuación. Es el tema de mi tesis.</p></li><li class="c"><div class="c-arte clip"><img src="assets/arte/criba.jpg" alt="Cuadrícula de los números del 1 al 888 con los primos encendidos en verde" width="810" height="540"><video src="assets/arte/criba.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Programación"></button></div><span class="k">Programación</span><h3>Cómo encuentra una computadora los números primos</h3><p>La criba de Eratóstenes: tachar múltiplos hasta que solo quedan primos.</p></li></ul>
+    <ul class="fila"><li class="c"><div class="c-arte clip"><img src="assets/arte/cumple.jpg" alt="Círculo de 365 días con 23 personas unidas por sus 253 parejas; un círculo rojo marca a dos que cumplen el mismo día" width="810" height="540"><video src="assets/arte/cumple.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Matemáticas"></button></div><span class="k">Matemáticas</span><h3>En un grupo de 23 personas, ¿dos cumplen años el mismo día?</h3><p>Hay 253 parejas posibles. Elige antes de ver la respuesta.</p><a class="mas" href="assets/videos/acertijo.mp4" data-v="acertijo" aria-label="Ver el acertijo: En un grupo de 23 personas, ¿dos cumplen años el mismo día?, 0:28">Ver el acertijo · 0:28</a></li><li class="c"><div class="c-arte clip"><img src="assets/arte/zeeman.jpg" alt="Espectro de colores con una línea blanca que se abre en tres" width="810" height="540"><video src="assets/arte/zeeman.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Física"></button></div><span class="k">Física</span><h3>El efecto Zeeman: la luz que se parte con un imán</h3><p>Un campo magnético abre una línea del espectro en varias.</p><a class="mas" href="assets/videos/zeeman.mp4" data-v="zeeman" aria-label="Ver el video: Un imán partió la luz, 1:19">Ver el video · 1:19</a></li><li class="c"><div class="c-arte clip"><img src="assets/arte/pinn.jpg" alt="Superficie ondulada en malla turquesa: una solución de la ecuación de Helmholtz" width="810" height="540"><video src="assets/arte/pinn.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: IA"></button></div><span class="k">IA</span><h3>Redes neuronales que resuelven ecuaciones de la física</h3><p>La red aprende respetando una ecuación. Es el tema de mi tesis.</p></li><li class="c"><div class="c-arte clip"><img src="assets/arte/criba.jpg" alt="Cuadrícula de los números del 1 al 888 con los primos encendidos en verde" width="810" height="540"><video src="assets/arte/criba.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Programación"></button></div><span class="k">Programación</span><h3>Cómo encuentra una computadora los números primos</h3><p>La criba de Eratóstenes: tachar múltiplos hasta que solo quedan primos.</p></li></ul>
   </section>
 
   <section id="tesis" class="w partido tesis" aria-labelledby="t-tesis">
@@ -403,7 +417,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 
   <section id="series" class="banda" aria-labelledby="t-series">
     <div class="w">
-      <div class="cab"><h2 id="t-series">Series</h2><p>Historia de la física, contada con imágenes de archivo. Próximamente en mi canal.</p></div>
+      <div class="cab"><h2 id="t-series">Series</h2><p>Historia de la física, contada con imágenes de archivo.</p></div>
       <div class="serie">
         <article>
           <figure>
@@ -413,14 +427,16 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
                 <img src="assets/arte/serie-neptuno.jpg" alt="Neptuno sobre un mapa de estrellas" width="560" height="560" loading="lazy">
                 <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M52 4C22 3 3 25 5 52s24 45 49 43 43-23 41-48S74 2 44 8" fill="none" stroke="#FF4B3E" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
+              <a class="tapa" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-hidden="true" tabindex="-1"><span class="seg">▶ 0:55</span></a>
             </div>
             <figcaption>Urbain Le Verrier, el mapa de estrellas de Carl Bremiker y Neptuno visto por la Voyager 2 (NASA).</figcaption>
           </figure>
           <span class="k">Capítulo 1 · Astronomía</span><h3>Neptuno se encontró con papel y tinta</h3>
           <p>En 1846, Le Verrier calculó dónde tenía que estar un planeta que nadie había reconocido. Galle apuntó el telescopio y ahí estaba.</p>
+          <a class="mas" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-label="Ver el video: Neptuno se encontró con papel y tinta, 0:55">Ver el video · 0:55</a>
         </article>
         <ol start="2">
-          <li><img src="assets/arte/serie-zeeman.jpg" alt="Retrato de Pieter Zeeman" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 2 · Física</span><h3>Un imán partió la luz</h3><p>Faraday lo intentó en 1862 y no vio nada. Zeeman lo repitió en 1896.</p></div></li>
+          <li><img src="assets/arte/serie-zeeman.jpg" alt="Retrato de Pieter Zeeman" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 2 · Física</span><h3>Un imán partió la luz</h3><p>Faraday lo intentó en 1862 y no vio nada. Zeeman lo repitió en 1896.</p><a class="mas" href="assets/videos/zeeman.mp4" data-v="zeeman" aria-label="Ver el video: Un imán partió la luz, 1:19">Ver el video · 1:19</a></div></li>
           <li><div class="hueco serif" aria-hidden="true">3</div><div><span class="k">Capítulo 3</span><h3>¿Qué historia sigue?</h3><p>Todavía lo estoy eligiendo.</p><a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Mándame tu idea <span aria-hidden="true">↗</span></a></div></li>
         </ol>
       </div>
@@ -460,6 +476,9 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       <p class="directo">O escribe directo a <a href="mailto:robertohernandezestrd@gmail.com">robertohernandezestrd@gmail.com</a></p>
     </div>
   </section>
+<dialog id="v-acertijo" class="ventana" aria-labelledby="vt-acertijo"><form method="dialog"><h2 id="vt-acertijo" class="serif">En un grupo de 23 personas, ¿dos cumplen años el mismo día?</h2><button aria-label="Cerrar el video">✕</button></form><video src="assets/videos/acertijo.mp4" data-poster="assets/videos/acertijo.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="En un grupo de 23 personas, ¿dos cumplen años el mismo día?. Video con subtítulos"></video><details><summary>Ver la respuesta</summary><p>La A. Con 23 personas, la probabilidad de que al menos dos cumplan el mismo día es de 50.7 %. Hay 253 parejas posibles, y cada una es una oportunidad de coincidir.</p></details></dialog>
+<dialog id="v-neptuno" class="ventana" aria-labelledby="vt-neptuno"><form method="dialog"><h2 id="vt-neptuno" class="serif">Neptuno se encontró con papel y tinta</h2><button aria-label="Cerrar el video">✕</button></form><video src="assets/videos/neptuno.mp4" data-poster="assets/videos/neptuno.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Neptuno se encontró con papel y tinta. Video con subtítulos"></video><details><summary>Fuentes y créditos</summary><p><b>Fuentes:</b> <a target="_blank" rel="noopener noreferrer" href="https://www.lindahall.org/about/news/scientist-of-the-day/johann-galle-2">Linda Hall Library</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet">NASA</a> y <a target="_blank" rel="noopener noreferrer" href="https://ui.adsabs.harvard.edu/abs/1980Natur.287..311K/abstract">Kowal y Drake, Nature, 1980</a>.</p><p><b>Imágenes:</b> mapa de C. Bremiker, hora XXI (Academia de Berlín, 1845); Johann Galle, autor desconocido; Observatorio de Berlín, C. D. Freydanck; carta y firma de U. J. Le Verrier; Galileo, J. Sustermans (1636); Urano y Neptuno, NASA/Voyager 2; Le Verrier, Galerie contemporaine, Rijksmuseum (CC0). Wikimedia Commons.</p></details></dialog>
+<dialog id="v-zeeman" class="ventana" aria-labelledby="vt-zeeman"><form method="dialog"><h2 id="vt-zeeman" class="serif">Un imán partió la luz</h2><button aria-label="Cerrar el video">✕</button></form><video src="assets/videos/zeeman.mp4" data-poster="assets/videos/zeeman.jpg" width="720" height="1280" controls playsinline preload="none" aria-label="Un imán partió la luz. Video con subtítulos"></video><details><summary>Fuentes y créditos</summary><p><b>Fuentes:</b> <a target="_blank" rel="noopener noreferrer" href="https://sites.astro.caltech.edu/~srk/Ay121/SRKNotes/ZeemanEffect_History.pdf">Kox, Eur. J. Phys., 1997</a>, <a target="_blank" rel="noopener noreferrer" href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Faraday,_Michael">Britannica, 1911</a> y <a target="_blank" rel="noopener noreferrer" href="https://articles.adsabs.harvard.edu/pdf/1908ApJ....28..315H">Hale, ApJ, 1908</a>. «Mil veces más ligeras» supone que la partícula tiene la misma carga que el ion de hidrógeno.</p><p><b>Imágenes:</b> Michael Faraday, óleo de Thomas Phillips (1842); Pieter Zeeman y Hendrik Lorentz, retratos del Nobel (1902); J. J. Thomson, Bain News Service; George Ellery Hale y torre solar de Mount Wilson (1908); vórtices solares, Popular Science Monthly (1913): dominio público. Mancha solar con su espectro: NSO/AURA/NSF, <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recortada y con rótulos. Wikimedia Commons.</p></details></dialog>
 </main>
 <footer class="pie" role="contentinfo">
   <div class="w">
@@ -533,6 +552,21 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       });
     }, { threshold: [0, .95] });
     clips.forEach(function (c) { ioClips.observe(c); });
+
+    // Videos: se abren en una ventana de la página. Sin JavaScript, el enlace lleva al archivo.
+    document.querySelectorAll("[data-v]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var d = document.getElementById("v-" + a.getAttribute("data-v"));
+        if (!d.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        var v = d.querySelector("video"); v.poster = v.getAttribute("data-poster");
+        d.showModal(); var p = v.play(); if (p) p.catch(function () {});
+      });
+    });
+    document.querySelectorAll(".ventana").forEach(function (d) {
+      d.addEventListener("close", function () { d.querySelector("video").pause(); });
+      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });  // clic fuera de la ventana
+    });
 
     // Menú: marca la sección visible
     var enlaces = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
