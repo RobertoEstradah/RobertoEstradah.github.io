@@ -42,19 +42,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .skip { position: absolute; left: -999px; top: 8px; background: var(--panel); color: var(--panel-text); padding: 8px 14px; z-index: 200; }
 .skip:focus { left: 8px; }
 
-/* Cabecera de revista: nombre centrado y lema; la barra del menú queda fija */
-.mast { text-align: center; padding: clamp(18px, 3vw, 30px) 0 clamp(10px, 1.6vw, 14px); }
-.logo { font-size: clamp(34px, 5vw, 64px); line-height: 1; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; }
-.lema { font-style: italic; font-size: clamp(16px, 1.4vw, 19px); color: var(--muted); margin-top: 8px; }
+/* Cabecera en una sola barra fija: nombre, menú y tema */
+.logo { font-size: 27px; line-height: 1; text-decoration: none; white-space: nowrap; }
 #site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
-.barra { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--soft); }
-#main-nav ul { list-style: none; display: flex; gap: clamp(18px, 2.4vw, 32px); }
+.barra { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; align-items: center; min-height: 62px; }
+#main-nav ul { list-style: none; display: flex; gap: clamp(16px, 2.1vw, 32px); }
 #main-nav a { font: 600 13px Montserrat, system-ui, sans-serif; text-decoration: none; padding: 14px 0; }
 #main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 #main-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 0; cursor: pointer; color: var(--text); }
-#theme-toggle { position: absolute; right: 0; }
-.menu-toggle { display: none; position: absolute; left: 0; width: auto; gap: 10px; grid-auto-flow: column; font: 600 13px Montserrat, system-ui, sans-serif; }
+#theme-toggle { justify-self: end; }
+.menu-toggle { display: none; justify-self: start; width: auto; gap: 10px; grid-auto-flow: column; font: 600 13px Montserrat, system-ui, sans-serif; }
 .lineas { display: grid; gap: 4px; }
 .lineas span { display: block; width: 18px; height: 2px; background: currentColor; transition: transform .25s cubic-bezier(.23, 1, .32, 1), opacity .2s; }
 .menu-toggle[aria-expanded="true"] .lineas span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -74,7 +72,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .pill-solid:hover { background: transparent; color: var(--text); }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 
-/* Bloque partido en negativo: texto en el panel, arte al lado (portada y Conóceme) */
+/* Portada: el nombre en negativo y su foto recortada sobre speckle rojo */
 .partido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .panel { background: var(--panel); color: var(--panel-text); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(40px, 5vw, 72px); }
 .panel .k { color: var(--panel-rojo); }
@@ -82,10 +80,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .panel .pill { border-color: color-mix(in srgb, var(--panel-text) 40%, transparent); }
 .panel .pill:hover { background: var(--panel-text); color: var(--panel); }
 .titulo { font: 400 clamp(38px, 3.9vw, 58px)/1.02 Inst, Georgia, serif; text-transform: uppercase; margin: 14px 0 18px; text-wrap: balance; }
-.hero { min-height: clamp(440px, 64vh, 600px); }
-.hero-arte { position: relative; margin: 0; }
-.hero-arte img, .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-arte figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 24px 16px; font-style: italic; font-size: 15px; line-height: 1.4; color: #C9D3EA; background: linear-gradient(transparent, #0B1226); }
+.hero { min-height: clamp(520px, calc(100vh - 62px), 680px); }
+.nombre { font: 400 clamp(72px, 8.2vw, 150px)/.88 Inst, Georgia, serif; text-transform: uppercase; letter-spacing: -.005em; margin: 20px 0 24px; }
+.panel .frase { font: 400 clamp(28px, 2.4vw, 40px)/1.1 Inst, Georgia, serif; color: var(--panel-text); margin-bottom: 14px; }
+.panel p { text-wrap: balance; }
+.hero-arte { position: relative; margin: 0; overflow: hidden; background: #111; }
+.hero-arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-arte .figura { inset: auto 0 0 auto; width: auto; height: auto; max-width: 100%; max-height: 92%; }
 
 /* ¡Hola! en dos columnas, como la presentación de El Físico Barbudo */
 .hola { columns: 2; column-gap: clamp(32px, 5vw, 72px); column-rule: 1px solid var(--soft); padding-top: clamp(40px, 6vw, 72px); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--muted); }
@@ -93,6 +94,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .hola p + p { margin-top: 0; }
 .hola b { color: var(--text); font-weight: 600; }
 .hola .saludo { font: 400 1.5em/1 Inst, Georgia, serif; color: var(--text); }
+
+.reglas { list-style: none; display: flex; justify-content: center; margin-top: clamp(28px, 3.4vw, 44px) !important; }
+.reglas li { font-style: italic; font-size: 20px; padding: 0 30px; }
+.reglas li + li { border-left: 1px solid var(--soft); }
 
 /* Encabezado de sección centrado con subtítulo en cursiva */
 .seccion { padding-top: clamp(56px, 8vw, 96px); }
@@ -110,6 +115,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .c p { font-size: 16px; line-height: 1.5; color: var(--muted); }
 div.c-arte { position: relative; overflow: hidden; display: grid; place-items: center; }
 .c-arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Clip de 10 s: la imagen fija es el último cuadro; el video aparece encima al pasar el mouse */
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s cubic-bezier(.4, 0, .2, 1); }
+.clip.viva video { opacity: 1; }
+.clip button { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: pointer; }
+.clip button:focus-visible { outline-offset: -4px; }
+.seg { position: absolute; left: 8px; bottom: 12px; padding: 4px 7px; background: rgba(12, 13, 16, .78); color: #F1ECE2; font: 600 11px/1 Montserrat, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.avance { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #FF4B3E; transform: scaleX(0); transform-origin: 0 50%; }
 .arte-tipo { background: var(--tipo); color: #F1ECE2; font: 400 clamp(60px, 6vw, 84px)/1 Inst, Georgia, serif; }
 .arte-globo { background: #F2B04B; }
 .arte-globo img { width: 100%; height: 70%; margin: auto; object-fit: contain; }
@@ -119,15 +131,6 @@ div.c-arte { position: relative; overflow: hidden; display: grid; place-items: c
 .mas { margin-top: auto; padding-top: 16px; font: 600 13px Montserrat, system-ui, sans-serif; color: var(--rojo-txt); text-decoration: none; }
 .mas:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Conóceme: foto en marco de color y texto en negativo */
-.conoce { margin-top: clamp(64px, 9vw, 110px); }
-.foto { position: relative; min-height: 470px; background: #F2B04B; }
-.foto img { left: 7%; top: 8%; width: 86%; height: 92%; object-position: 50% 28%; border: 6px solid #111; border-bottom: 0; }
-.conoce .titulo { font-size: clamp(36px, 3.4vw, 50px); }
-.habitos { list-style: none; margin-top: 22px; max-width: 30em; }
-.habitos li { padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--panel-text) 22%, transparent); font-size: 17px; line-height: 1.5; color: var(--panel-muted); }
-.habitos b { color: var(--panel-text); font-weight: 600; }
-
 /* La tesis: texto centrado y el speckle al lado, en blanco */
 .tesis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; margin-top: clamp(64px, 9vw, 110px); }
 .tesis-txt { text-align: center; padding: 0 clamp(0px, 2vw, 30px); }
@@ -136,7 +139,62 @@ div.c-arte { position: relative; overflow: hidden; display: grid; place-items: c
 .tesis figure img { width: 100%; height: clamp(320px, 36vw, 480px); object-fit: cover; }
 figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(--faint); margin-top: 8px; }
 
+/* Series: banda en negativo con imágenes de archivo */
+.banda { background: var(--panel); color: var(--panel-text); margin-top: clamp(64px, 9vw, 110px); padding: clamp(48px, 5vw, 64px) 0 200px; }
+.banda .cab { border-top: 0; padding-top: 0; }
+.banda p, .banda .cab p, .banda figcaption { color: var(--panel-muted); }
+.banda .k { color: var(--panel-rojo); }
+.serie { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(32px, 3.6vw, 48px); align-items: start; }
+.serie figure { margin: 0 0 22px; }
+.portada { display: grid; grid-template-columns: 38% minmax(0, 1fr); height: clamp(250px, 30vw, 430px); }
+.portada > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 0; }
+.cielo { position: relative; display: grid; place-items: center; overflow: hidden; background: url(../assets/arte/serie-mapa.jpg) 50% 50% / cover; }
+.cielo img, .cielo svg { grid-area: 1 / 1; height: auto; }
+.cielo img { width: 58%; max-width: 250px; clip-path: circle(42%); }
+.cielo svg { width: 72%; max-width: 310px; }
+.serie h3 { font: 400 clamp(28px, 2.7vw, 38px)/1.05 Inst, Georgia, serif; text-transform: uppercase; margin: 10px 0; text-wrap: balance; }
+.serie article p { max-width: 36em; }
+.serie ol { list-style: none; }
+.serie li { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 22px; align-items: center; padding-bottom: 26px; }
+.serie li + li { border-top: 1px solid color-mix(in srgb, var(--panel-text) 22%, transparent); padding-top: 26px; }
+.serie li img, .hueco { width: 136px; height: 183px; object-fit: cover; }
+.serie li h3 { font-size: clamp(24px, 1.9vw, 27px); margin: 6px 0; }
+.serie li p { font-size: 16px; line-height: 1.45; }
+.hueco { border: 1px dashed color-mix(in srgb, var(--panel-text) 45%, transparent); display: grid; place-items: center; font-size: 52px; }
+.banda .mas { display: inline-block; padding-top: 10px; color: var(--panel-rojo); }
+
+/* Papers: tres tarjetas montadas sobre la banda de Series, como los módulos de Quanta */
+.papers { position: relative; margin-top: -128px; }
+.papers .w { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+.p-c { background: var(--bg); border: 1px solid var(--soft); padding: 36px clamp(22px, 2.4vw, 34px) 30px; display: flex; flex-direction: column; }
+.p-c h2 { font: 400 30px/1 Inst, Georgia, serif; text-transform: uppercase; margin-bottom: 24px; }
+.p-c h3 { font: 400 21px/1.2 Gara, Georgia, serif; text-wrap: pretty; }
+.p-c h3 a { text-decoration: none; }
+.p-c h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.p-f { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; }
+.p-f + .p-f { margin-top: 24px; }
+.p-f img { width: 96px; height: 96px; object-fit: cover; }
+.p-m { font: 600 11px/1.55 Montserrat, system-ui, sans-serif; letter-spacing: .03em; color: var(--faint); margin-top: 8px; }
+.p-m i { font: italic 400 16px/1 Gara, Georgia, serif; letter-spacing: 0; }
+.p-g { width: 100%; height: auto; aspect-ratio: 33 / 20; object-fit: cover; }
+.p-c .p-t { font: 400 28px/1.08 Inst, Georgia, serif; margin-top: 20px; }
+.p-n { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 16px; }
+.p-l { margin-top: auto; padding-top: 30px; }
+.p-l a { display: inline-block; font: 600 14px/1 Montserrat, system-ui, sans-serif; text-decoration: none; border-bottom: 2px solid var(--rojo); padding: 6px 0 7px; }
+.p-l a:hover { color: var(--rojo-txt); }
+.nw { white-space: nowrap; }
+.estado { border: 1px solid var(--soft); padding: 16px 18px 14px; margin-top: 24px; font: 600 11.5px/1 Montserrat, system-ui, sans-serif; }
+.estado ol { list-style: none; display: flex; justify-content: space-between; position: relative; margin-top: 16px; }
+.estado ol::before { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; border-top: 1px solid var(--faint); }
+.estado li { position: relative; padding-top: 20px; color: var(--faint); }
+.estado li::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid var(--faint); }
+.estado li:nth-child(2)::before { left: calc(50% - 5px); }
+.estado li:nth-child(3)::before { left: auto; right: 0; }
+.estado [aria-current] { color: var(--rojo-txt); }
+.estado [aria-current]::before { background: var(--rojo); border-color: var(--rojo); }
+
 /* Contacto */
+.sin-regla .cab { border-top: 0; }
 .tipos a { display: flex; flex-direction: column; gap: 6px; height: 100%; text-decoration: none; }
 .tipos b { font-size: clamp(26px, 2.1vw, 32px); line-height: 1.05; }
 .tipos span { font-size: 16px; line-height: 1.5; color: var(--muted); }
@@ -213,16 +271,19 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .ficha-nombre, .ficha-rol { grid-column: 2; }
   .ficha .redes, .ficha .pill, .ficha-nota { grid-column: 1 / -1; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .menu-toggle { display: grid; }
   #main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--rule); display: none; }
   #main-nav.abierto { display: block; }
   #main-nav ul { flex-direction: column; gap: 0; padding: 4px clamp(20px, 4vw, 48px) 14px; }
   #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; }
+  .papers .w, .serie { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
   .partido, .tesis { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
+  .nombre { font-size: clamp(72px, 25.5vw, 118px); }
   .hero-arte { aspect-ratio: 4 / 3; order: -1; }
-  .foto { min-height: 0; aspect-ratio: 1; max-height: 520px; }
   .tesis figure { order: -1; }
   .hola { columns: 1; }
   .hola p + p { margin-top: 16px; }
@@ -232,7 +293,12 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .fila, .formatos-lista { grid-template-columns: minmax(0, 1fr); }
   .contacto-pie .redes { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: 40px 22px; }
-  .hero-arte figcaption { font-size: 13px; padding: 28px 16px 10px; }
+  .reglas { flex-direction: column; text-align: center; }
+  .reglas li { padding: 10px 0; }
+  .reglas li + li { border-left: 0; border-top: 1px solid var(--soft); }
+  .portada { height: 230px; }
+  .serie li { grid-template-columns: 108px minmax(0, 1fr); gap: 18px; }
+  .serie li img, .hueco { width: 108px; height: 145px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -242,24 +308,21 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="mast" role="banner">
-  <div class="w">
-    <a href="../" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
-    <p class="lema">Física, matemáticas, IA y código. Una idea a la vez.</p>
-  </div>
-</header>
-<div id="site-header">
+<header id="site-header" role="banner">
   <div class="w">
     <div class="barra">
       <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Abrir o cerrar menú de navegación" aria-expanded="false" aria-controls="main-nav" type="button">
         <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>Menú
       </button>
+      <a href="../" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
       <nav id="main-nav" aria-label="Menú principal">
         <ul>
           <li><a href="../#conoceme">Conóceme</a></li>
           <li><a href="../#temas">Temas</a></li>
           <li><a href="../#tesis">Tesis</a></li>
           <li><a href="../#proyectos">Proyectos</a></li>
+          <li><a href="../#series">Series</a></li>
+          <li><a href="../#papers">Papers</a></li>
           <li><a href="../#contacto">Contacto</a></li>
           <li><a href="./" aria-current="page">Marcas</a></li>
           <li><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
@@ -274,7 +337,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       </button>
     </div>
   </div>
-</div>
+</header>
 
 <main id="main">
   <section class="w">
@@ -374,6 +437,45 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("abierto")) { cerrar(); menu.focus(); } });
     document.addEventListener("click", function (e) { if (!e.target.closest("#site-header")) cerrar(); });
 
+    // Clips de 10 s: con mouse, al pasar por la tarjeta; en pantallas táctiles, cuando la tarjeta está a la vista; con clic o teclado, siempre.
+    // «Reducir movimiento» solo quita el arranque solo de las pantallas táctiles: con mouse el clip es chico, lo pide quien apunta y se detiene al salir
+    // (Windows activa ese ajuste con «Efectos de animación» apagado, y así nadie vería los clips).
+    var clips = [].slice.call(document.querySelectorAll(".clip"));
+    var quieto = matchMedia("(prefers-reduced-motion: reduce)"), tactil = matchMedia("(hover: none)");
+    var solos = function () { return !quieto.matches && !(navigator.connection && navigator.connection.saveData); };
+    function quita(c) {
+      var v = c.querySelector("video"); v.pause(); c.classList.remove("viva");
+      c.querySelector(".seg").textContent = "▶ 0:10"; c.querySelector(".avance").style.transform = "";
+    }
+    function pon(c) {
+      var v = c.querySelector("video");
+      clips.forEach(function (o) { if (o !== c && o.classList.contains("viva")) quita(o); });
+      if (!c.classList.contains("viva")) { c.classList.add("viva"); if (v.readyState) v.currentTime = 0; }
+      var p = v.play(); if (p) p.catch(function () {});
+    }
+    clips.forEach(function (c) {
+      var v = c.querySelector("video"), b = c.querySelector("button"), seg = c.querySelector(".seg"), barra = c.querySelector(".avance"), tarjeta = c.closest("li");
+      var nombre = b.getAttribute("aria-label");
+      function pinta() {
+        if (!c.classList.contains("viva")) return;
+        seg.textContent = "0:" + ("0" + Math.floor(v.currentTime)).slice(-2) + " / 0:10";
+        barra.style.transform = "scaleX(" + v.currentTime / (v.duration || 10) + ")";
+        if (!v.paused) requestAnimationFrame(pinta);
+      }
+      v.addEventListener("playing", function () { b.setAttribute("aria-label", nombre.replace("Reproducir", "Pausar")); pinta(); });
+      v.addEventListener("pause", function () { b.setAttribute("aria-label", nombre); pinta(); });
+      tarjeta.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pon(c); });
+      tarjeta.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") quita(c); });
+      b.addEventListener("click", function () { if (v.paused) pon(c); else v.pause(); });
+    });
+    var ioClips = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) { if (en.target.classList.contains("viva")) quita(en.target); }
+        else if (en.intersectionRatio > .9 && tactil.matches && solos() && !en.target.classList.contains("viva")) pon(en.target);
+      });
+    }, { threshold: [0, .95] });
+    clips.forEach(function (c) { ioClips.observe(c); });
+
     // Menú: marca la sección visible
     var enlaces = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
     var io = new IntersectionObserver(function (es) {
@@ -383,6 +485,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     enlaces.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+    var inicio = document.getElementById("inicio"); if (inicio) io.observe(inicio);  // en la portada no se marca ninguna
   })();
 </script>
 </body>
