@@ -60,6 +60,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .solo-cel { display: none; }
 #main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 #main-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Submenús: se abren al pasar el mouse o al llegar con el teclado; en el celular van siempre a la vista, debajo de su sección */
+#main-nav .sub a { font: 400 15px/1.3 Montserrat, system-ui, sans-serif; color: var(--muted); text-decoration: none; }
+@media (min-width: 1001px) {
+  #main-nav > ul > li:not(.solo-cel) { position: relative; display: flex; align-items: center; height: 72px; }
+  .con-sub > a::after { content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px; border: 4.5px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+  #main-nav .sub { position: absolute; top: 100%; left: -22px; display: block; min-width: 100%; width: max-content; padding: 8px 0 12px; background: var(--bg); border: 1px solid var(--soft); border-top: 0;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .14s ease-out, transform .14s ease-out, visibility 0s .14s; }
+  #main-nav .con-sub:not(.cerrado):is(:hover, :has(:focus-visible)) > .sub { visibility: visible; opacity: 1; transform: none; transition: opacity .18s ease-out, transform .22s cubic-bezier(.23, 1, .32, 1); }
+  #main-nav .sub a { display: block; padding: 11px 34px 11px 18px; border-left: 4px solid transparent; }
+  #main-nav .sub a:is(:hover, :focus-visible) { color: var(--text); border-left-color: var(--c, var(--rojo)); }
+  #main-nav .sub a:focus-visible { outline-offset: -2px; }
+}
 .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 0; cursor: pointer; color: var(--text); }
 #theme-toggle { justify-self: end; }
 .menu-toggle { display: none; justify-self: start; width: auto; gap: 10px; grid-auto-flow: column; font: 600 13px Montserrat, system-ui, sans-serif; }
@@ -219,6 +231,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .serie li h3 { font-size: clamp(24px, 1.9vw, 27px); margin: 6px 0; }
 .serie li p { font-size: 16px; line-height: 1.45; }
 .hueco { border: 1px dashed color-mix(in srgb, var(--panel-text) 45%, transparent); display: grid; place-items: center; font-size: 52px; }
+.banda .enlaces { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .banda .mas { display: inline-block; padding-top: 10px; color: var(--panel-rojo); }
 
 .tapa { position: absolute; inset: 0; }
@@ -239,6 +252,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .papers { position: relative; margin-top: -128px; }
 .papers .w { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
 .p-c { background: var(--bg); border: 1px solid var(--soft); padding: 36px clamp(22px, 2.4vw, 34px) 30px; display: flex; flex-direction: column; }
+.p-c:target { box-shadow: inset 0 3px 0 var(--rojo); }  /* la que se eligió en el submenú */
 .p-c h2 { font: 400 30px/1 Inst, Georgia, serif; text-transform: uppercase; margin-bottom: 24px; }
 .p-c h3 { font: 400 21px/1.2 Gara, Georgia, serif; text-wrap: pretty; }
 .p-c h3 a { text-decoration: none; }
@@ -354,6 +368,9 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   #main-nav.abierto { display: block; }
   #main-nav ul { flex-direction: column; gap: 0; padding: 4px clamp(20px, 4vw, 48px) 14px; }
   #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; }
+  #main-nav .con-sub > a { border-bottom: 0; padding-bottom: 6px; }
+  #main-nav .sub { display: flex; flex-flow: row wrap; gap: 0 22px; padding: 0 0 8px; border-bottom: 1px solid var(--soft); }
+  #main-nav .sub a { border-bottom: 0; padding: 10px 0; font-size: 14px; }
   .papers .w, .serie { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
@@ -443,6 +460,8 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+  #main-nav .sub { transition: visibility 0s .14s !important; }  /* sin esta espera el submenú se cierra antes de que el teclado entre */
+  #main-nav .con-sub:not(.cerrado):is(:hover, :has(:focus-visible)) > .sub { transition: none !important; }
 }
 </style>
 </head>
@@ -457,10 +476,10 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       <a href="#inicio" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
       <nav id="main-nav" aria-label="Menú principal">
         <ul>
-          <li><a href="#temas">Temas</a></li>
+          <li class="con-sub"><a href="#temas">Temas</a><ul class="sub" aria-label="Temas"><li style="--c:#7EC8F2"><a href="#fisica">Física</a></li><li style="--c:#F2B04B"><a href="#matematicas">Matemáticas</a></li><li style="--c:#4FD1B8"><a href="#ia">IA</a></li><li style="--c:#8BD86F"><a href="#programacion">Programación</a></li></ul></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#series">Series</a></li>
-          <li><a href="#papers">Investigación</a></li>
+          <li class="con-sub"><a href="#papers">Investigación</a><ul class="sub" aria-label="Investigación"><li><a href="#mi-investigacion">Mi investigación</a></li><li><a href="#papers-que-me-interesan">Papers que me interesan</a></li><li><a href="#pregunta-abierta">Pregunta abierta</a></li></ul></li>
           <li><a href="#contacto">Contacto</a></li>
           <li class="solo-cel"><a href="marcas/">Marcas</a></li>
           <li class="solo-cel"><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
@@ -526,11 +545,11 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 
   <section id="temas" class="w seccion pantalla" aria-labelledby="t-temas">
     <div class="cab"><h2 id="t-temas">Temas</h2><p>Elige uno y explora.</p></div>
-    <div class="pestanas" role="tablist" aria-labelledby="t-temas"><button type="button" role="tab" id="tab-0" aria-controls="tema-0" aria-selected="true" aria-label="Física, 3 piezas" style="--c:#7EC8F2">Física<sup>3</sup></button><button type="button" role="tab" id="tab-1" aria-controls="tema-1" aria-selected="false" aria-label="Matemáticas, 1 pieza" style="--c:#F2B04B">Matemáticas<sup>1</sup></button><button type="button" role="tab" id="tab-2" aria-controls="tema-2" aria-selected="false" aria-label="IA, 3 piezas" style="--c:#4FD1B8">IA<sup>3</sup></button><button type="button" role="tab" id="tab-3" aria-controls="tema-3" aria-selected="false" aria-label="Programación, 1 pieza" style="--c:#8BD86F">Programación<sup>1</sup></button></div>
-    <div class="exp" role="tabpanel" id="tema-0" aria-labelledby="tab-0"><a class="guia" href="assets/videos/neptuno.mp4" data-v="neptuno"><img src="assets/arte/tema-neptuno.jpg" alt="Neptuno, azul claro, sobre fondo negro" width="960" height="540"><div><span class="k">Video · 0:55</span><h3>Neptuno se encontró con papel y tinta</h3></div></a><div class="lado"><p class="exp-d">La naturaleza, desde los planetas hasta la luz.</p><a class="otra" href="assets/videos/zeeman.mp4" data-v="zeeman"><img src="assets/arte/tema-zeeman.jpg" alt="Retrato de Michael Faraday" width="290" height="290"><div><span class="k">Video · 1:19</span><h3>Un imán partió la luz</h3></div></a><a class="otra" href="#tesis"><img src="assets/arte/laser.jpg" alt="Manchas de luz azul sobre fondo oscuro" width="290" height="290"><div><span class="k">Mi tesis</span><h3>¿Por qué la luz de un láser se ve granulada?</h3></div></a><p class="exp-i">¿Qué te gustaría entender de física? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20F%C3%ADsica&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
-<div class="exp" role="tabpanel" id="tema-1" aria-labelledby="tab-1"><a class="guia" href="assets/videos/acertijo.mp4" data-v="acertijo"><img src="assets/arte/tema-acertijo.jpg" alt="Veintitrés personas dentro de un círculo con los meses del año" width="960" height="540"><div><span class="k">Acertijo · 0:28</span><h3>¿Dos cumplen años el mismo día?</h3></div></a><div class="lado"><p class="exp-d">Números que contradicen la intuición.</p><p class="exp-i">¿Qué te gustaría entender de matemáticas? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20Matem%C3%A1ticas&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
-<div class="exp" role="tabpanel" id="tema-2" aria-labelledby="tab-2"><a class="guia" href="#papers"><img src="assets/arte/tema-helmholtz.jpg" alt="Ondas en color ámbar que salen de una rendija" width="960" height="540"><div><span class="k">Mi póster · 2026</span><h3>Redes neuronales para la ecuación de Helmholtz</h3></div></a><div class="lado"><p class="exp-d">Redes neuronales que aprenden física.</p><a class="otra" href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener noreferrer"><img src="assets/arte/paper-burgers.jpg" alt="" width="290" height="290"><div><span class="k">Paper · 2019</span><h3>Redes neuronales que respetan la física</h3></div></a><a class="otra" href="https://arxiv.org/abs/2006.09661" target="_blank" rel="noopener noreferrer"><img src="assets/arte/paper-siren.jpg" alt="" width="290" height="290"><div><span class="k">Paper · 2020</span><h3>Una red neuronal hecha de senos</h3></div></a><p class="exp-i">¿Qué te gustaría entender de IA? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20IA&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
-<div class="exp" role="tabpanel" id="tema-3" aria-labelledby="tab-3"><div class="guia"><div class="c-arte clip"><img src="assets/arte/criba.jpg" alt="Cuadrícula de los números del 1 al 888 con los primos encendidos en verde" width="810" height="540"><video src="assets/arte/criba.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Cómo encuentra los números primos"></button></div><div><span class="k">Animación · 0:10</span><h3>Cómo encuentra los números primos</h3></div></div><div class="lado"><p class="exp-d">Cómo resuelve problemas una computadora.</p><p class="exp-i">¿Qué te gustaría entender de programación? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20Programaci%C3%B3n&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
+    <div class="pestanas" role="tablist" aria-labelledby="t-temas"><button type="button" role="tab" id="tab-0" aria-controls="fisica" aria-selected="true" aria-label="Física, 3 piezas" style="--c:#7EC8F2">Física<sup>3</sup></button><button type="button" role="tab" id="tab-1" aria-controls="matematicas" aria-selected="false" aria-label="Matemáticas, 1 pieza" style="--c:#F2B04B">Matemáticas<sup>1</sup></button><button type="button" role="tab" id="tab-2" aria-controls="ia" aria-selected="false" aria-label="IA, 3 piezas" style="--c:#4FD1B8">IA<sup>3</sup></button><button type="button" role="tab" id="tab-3" aria-controls="programacion" aria-selected="false" aria-label="Programación, 1 pieza" style="--c:#8BD86F">Programación<sup>1</sup></button></div>
+    <div class="exp" role="tabpanel" id="fisica" aria-labelledby="tab-0"><a class="guia" href="assets/videos/neptuno.mp4" data-v="neptuno"><img src="assets/arte/tema-neptuno.jpg" alt="Neptuno, azul claro, sobre fondo negro" width="960" height="540"><div><span class="k">Video · 0:55</span><h3>Neptuno se encontró con papel y tinta</h3></div></a><div class="lado"><p class="exp-d">La naturaleza, desde los planetas hasta la luz.</p><a class="otra" href="assets/videos/zeeman.mp4" data-v="zeeman"><img src="assets/arte/tema-zeeman.jpg" alt="Retrato de Michael Faraday" width="290" height="290"><div><span class="k">Video · 1:19</span><h3>Un imán partió la luz</h3></div></a><a class="otra" href="#tesis"><img src="assets/arte/laser.jpg" alt="Manchas de luz azul sobre fondo oscuro" width="290" height="290"><div><span class="k">Mi tesis</span><h3>¿Por qué la luz de un láser se ve granulada?</h3></div></a><p class="exp-i">¿Qué te gustaría entender de física? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20F%C3%ADsica&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
+<div class="exp" role="tabpanel" id="matematicas" aria-labelledby="tab-1"><a class="guia" href="assets/videos/acertijo.mp4" data-v="acertijo"><img src="assets/arte/tema-acertijo.jpg" alt="Veintitrés personas dentro de un círculo con los meses del año" width="960" height="540"><div><span class="k">Acertijo · 0:28</span><h3>¿Dos cumplen años el mismo día?</h3></div></a><div class="lado"><p class="exp-d">Números que contradicen la intuición.</p><p class="exp-i">¿Qué te gustaría entender de matemáticas? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20Matem%C3%A1ticas&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
+<div class="exp" role="tabpanel" id="ia" aria-labelledby="tab-2"><a class="guia" href="#papers"><img src="assets/arte/tema-helmholtz.jpg" alt="Ondas en color ámbar que salen de una rendija" width="960" height="540"><div><span class="k">Mi póster · 2026</span><h3>Redes neuronales para la ecuación de Helmholtz</h3></div></a><div class="lado"><p class="exp-d">Redes neuronales que aprenden física.</p><a class="otra" href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener noreferrer"><img src="assets/arte/paper-burgers.jpg" alt="" width="290" height="290"><div><span class="k">Paper · 2019</span><h3>Redes neuronales que respetan la física</h3></div></a><a class="otra" href="https://arxiv.org/abs/2006.09661" target="_blank" rel="noopener noreferrer"><img src="assets/arte/paper-siren.jpg" alt="" width="290" height="290"><div><span class="k">Paper · 2020</span><h3>Una red neuronal hecha de senos</h3></div></a><p class="exp-i">¿Qué te gustaría entender de IA? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20IA&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
+<div class="exp" role="tabpanel" id="programacion" aria-labelledby="tab-3"><div class="guia"><div class="c-arte clip"><img src="assets/arte/criba.jpg" alt="Cuadrícula de los números del 1 al 888 con los primos encendidos en verde" width="810" height="540"><video src="assets/arte/criba.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="seg" aria-hidden="true">▶ 0:10</span><i class="avance"></i><button type="button" aria-label="Reproducir la animación: Cómo encuentra los números primos"></button></div><div><span class="k">Animación · 0:10</span><h3>Cómo encuentra los números primos</h3></div></div><div class="lado"><p class="exp-d">Cómo resuelve problemas una computadora.</p><p class="exp-i">¿Qué te gustaría entender de programación? <a class="mas" href="mailto:robertohernandezestrd@gmail.com?subject=Idea%20de%20video%3A%20Programaci%C3%B3n&amp;body=Hola%2C%20Roberto%3A%0A%0ATu%20pregunta%3A%0APor%20qu%C3%A9%20te%20interesa%3A%0A">Propón una pregunta <span aria-hidden="true">↗</span></a></p></div></div>
 
   </section>
 
@@ -561,7 +580,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
           </figure>
           <span class="k">Capítulo 1 · Astronomía</span><h3>Neptuno se encontró con papel y tinta</h3>
           <p>En 1846, Le Verrier calculó dónde tenía que estar un planeta que nadie había reconocido. Galle apuntó el telescopio y ahí estaba.</p>
-          <a class="mas" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-label="Ver el video: Neptuno se encontró con papel y tinta, 0:55">Ver el video · 0:55</a>
+          <p class="enlaces"><a class="mas" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-label="Ver el video: Neptuno se encontró con papel y tinta, 0:55">Ver el video · 0:55</a><a class="mas" href="https://archive.org/details/59LeVerrier/page/n12/mode/1up" target="_blank" rel="noopener noreferrer">Leer el paper de 1846 <span aria-hidden="true">↗</span></a></p>
         </article>
         <ol start="2">
           <li><img src="assets/arte/serie-zeeman.jpg" alt="Retrato de Pieter Zeeman" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 2 · Física</span><h3>Un imán partió la luz</h3><p>Faraday lo intentó en 1862 y no vio nada. Zeeman lo repitió en 1896.</p><a class="mas" href="assets/videos/zeeman.mp4" data-v="zeeman" aria-label="Ver el video: Un imán partió la luz, 1:19">Ver el video · 1:19</a></div></li>
@@ -573,25 +592,25 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 
   <section id="papers" class="papers pantalla" aria-label="Papers">
     <div class="w">
-      <article class="p-c">
+      <article class="p-c" id="mi-investigacion">
         <h2>Mi investigación</h2>
         <div class="p-f"><img src="assets/arte/paper-helmholtz.jpg" alt="" width="290" height="290" loading="lazy"><div><h3>Solución mesh-free de la ecuación de Helmholtz mediante redes neuronales físicamente informadas <span class="nw">(PINN-SIREN)</span></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física, 2026</p></div></div>
         <div class="estado"><p>Mi primer paper</p><ol><li aria-current="step">Escritura</li><li>Revisión</li><li>Publicado</li></ol></div>
         <p class="p-n">Aquí van mis papers y preprints: cada uno con su PDF y un resumen en palabras simples.</p>
         <p class="p-l"><a href="#tesis">Ver mi tesis</a></p>
       </article>
-      <article class="p-c">
+      <article class="p-c" id="papers-que-me-interesan">
         <h2>Papers que me interesan</h2>
         <div class="p-f"><img src="assets/arte/paper-burgers.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1016/j.jcp.2018.10.045" title="Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations" target="_blank" rel="noopener noreferrer">Redes neuronales que respetan la física</a></h3><p class="p-m"><i>De</i> Raissi, Perdikaris y Karniadakis<br>J. Comput. Phys., 2019</p></div></div><div class="p-f"><img src="assets/arte/paper-siren.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://arxiv.org/abs/2006.09661" title="Implicit Neural Representations with Periodic Activation Functions" target="_blank" rel="noopener noreferrer">Una red neuronal hecha de senos</a></h3><p class="p-m"><i>De</i> Sitzmann y otros<br>NeurIPS, 2020</p></div></div><div class="p-f"><img src="assets/arte/paper-goodman.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1364/JOSA.66.001145" title="Some fundamental properties of speckle" target="_blank" rel="noopener noreferrer">Por qué la luz de un láser se ve granulada</a></h3><p class="p-m"><i>De</i> Goodman<br>J. Opt. Soc. Am., 1976</p></div></div>
         <p class="p-l"><a href="mailto:robertohernandezestrd@gmail.com?subject=Te%20recomiendo%20un%20paper&amp;body=Hola%2C%20Roberto%3A%0A%0APaper%20%28t%C3%ADtulo%20o%20enlace%29%3A%0APor%20qu%C3%A9%20te%20lo%20recomiendo%3A%0A">Recomiéndame uno</a></p>
       </article>
-      <article class="p-c">
-        <h2>El paper original</h2>
-        <img class="p-g" src="assets/arte/neptuno.jpg" alt="Órbitas de Urano y Neptuno, con Neptuno marcado por un círculo rojo" width="940" height="570" loading="lazy">
-        <h3 class="p-t">Sobre el planeta que produce las anomalías en el movimiento de Urano</h3>
-        <p class="p-m"><i>De</i> Urbain Le Verrier, 31 de agosto de 1846</p>
-        <p class="p-n">Once páginas que dicen dónde buscar a Neptuno. Galle lo encontró 23 días después. De aquí sale el Capítulo 1.</p>
-        <p class="p-l"><a href="https://archive.org/details/59LeVerrier/page/n12/mode/1up" target="_blank" rel="noopener noreferrer">Leer el original</a></p>
+      <article class="p-c" id="pregunta-abierta">
+        <h2>Pregunta abierta</h2>
+        <img class="p-g" src="assets/arte/remolinos.jpg" alt="Remolinos rojos y azules calculados con las ecuaciones de Navier-Stokes en dos dimensiones" width="940" height="570" loading="lazy">
+        <h3 class="p-t">¿Se puede romper la ecuación del agua?</h3>
+        <p class="p-m"><i>Problema del milenio</i> Navier-Stokes</p>
+        <p class="p-n">Describe cómo se mueven el agua y el aire. ¿Puede llegar a predecir una velocidad infinita? En septiembre de 2026 se anunció una respuesta y el Instituto Clay todavía la evalúa.</p>
+        <p class="p-l"><a href="https://www.claymath.org/news/navier-stokes-announcement/" target="_blank" rel="noopener noreferrer">Leer el anuncio de Clay</a></p>
       </article>
     </div>
   </section>
@@ -641,6 +660,15 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) cerrar(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("abierto")) { cerrar(); menu.focus(); } });
     document.addEventListener("click", function (e) { if (!e.target.closest("#site-header")) cerrar(); });
+
+    // Submenús: se cierran al elegir o con Escape, y vuelven a abrir cuando se entra otra vez
+    var subs = [].slice.call(nav.querySelectorAll(".con-sub"));
+    subs.forEach(function (li) {
+      li.addEventListener("click", function () { li.classList.add("cerrado"); });
+      li.addEventListener("pointerenter", function () { li.classList.remove("cerrado"); });
+      li.addEventListener("focusin", function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove("cerrado"); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") subs.forEach(function (li) { li.classList.add("cerrado"); }); });
 
     // Clips de 10 s: con mouse, al pasar por la tarjeta; en pantallas táctiles, cuando la tarjeta está a la vista; con clic o teclado, siempre.
     // «Reducir movimiento» solo quita el arranque solo de las pantallas táctiles: con mouse el clip es chico, lo pide quien apunta y se detiene al salir
@@ -709,6 +737,21 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         e.preventDefault(); n = tabs[(n + tabs.length) % tabs.length]; abre(n); n.focus();
       });
     });
+
+    // Enlaces a un tema o a una tarjeta de Investigación (#matematicas, #mi-investigacion): abre el tema y, en computadora, deja su sección completa a la vista
+    var compu = matchMedia("(min-width: 1101px) and (min-height: 640px)");
+    function ir() {
+      var d = document.getElementById(location.hash.slice(1)), tema = d && d.matches(".exp");
+      if (!tema && !(d && d.matches(".p-c"))) return;
+      var s = d.closest(".pantalla");
+      if (tema) {
+        abre(document.getElementById(d.getAttribute("aria-labelledby")));
+        d.style.scrollMarginTop = d.getBoundingClientRect().top - s.getBoundingClientRect().top + "px";  // al cargar, el navegador también busca el panel: que se detenga en el título
+      }
+      (tema || compu.matches ? s : d).scrollIntoView();
+    }
+    addEventListener("hashchange", ir); ir();
+    nav.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) ir(); });
 
     // Videos: se abren en una ventana de la página. Sin JavaScript, el enlace lleva al archivo.
     document.querySelectorAll("[data-v]").forEach(function (a) {

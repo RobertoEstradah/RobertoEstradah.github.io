@@ -60,6 +60,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rojo); outline-
 .solo-cel { display: none; }
 #main-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 #main-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Submenús: se abren al pasar el mouse o al llegar con el teclado; en el celular van siempre a la vista, debajo de su sección */
+#main-nav .sub a { font: 400 15px/1.3 Montserrat, system-ui, sans-serif; color: var(--muted); text-decoration: none; }
+@media (min-width: 1001px) {
+  #main-nav > ul > li:not(.solo-cel) { position: relative; display: flex; align-items: center; height: 72px; }
+  .con-sub > a::after { content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px; border: 4.5px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+  #main-nav .sub { position: absolute; top: 100%; left: -22px; display: block; min-width: 100%; width: max-content; padding: 8px 0 12px; background: var(--bg); border: 1px solid var(--soft); border-top: 0;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .14s ease-out, transform .14s ease-out, visibility 0s .14s; }
+  #main-nav .con-sub:not(.cerrado):is(:hover, :has(:focus-visible)) > .sub { visibility: visible; opacity: 1; transform: none; transition: opacity .18s ease-out, transform .22s cubic-bezier(.23, 1, .32, 1); }
+  #main-nav .sub a { display: block; padding: 11px 34px 11px 18px; border-left: 4px solid transparent; }
+  #main-nav .sub a:is(:hover, :focus-visible) { color: var(--text); border-left-color: var(--c, var(--rojo)); }
+  #main-nav .sub a:focus-visible { outline-offset: -2px; }
+}
 .icon-btn { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 0; cursor: pointer; color: var(--text); }
 #theme-toggle { justify-self: end; }
 .menu-toggle { display: none; justify-self: start; width: auto; gap: 10px; grid-auto-flow: column; font: 600 13px Montserrat, system-ui, sans-serif; }
@@ -219,6 +231,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .serie li h3 { font-size: clamp(24px, 1.9vw, 27px); margin: 6px 0; }
 .serie li p { font-size: 16px; line-height: 1.45; }
 .hueco { border: 1px dashed color-mix(in srgb, var(--panel-text) 45%, transparent); display: grid; place-items: center; font-size: 52px; }
+.banda .enlaces { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .banda .mas { display: inline-block; padding-top: 10px; color: var(--panel-rojo); }
 
 .tapa { position: absolute; inset: 0; }
@@ -239,6 +252,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .papers { position: relative; margin-top: -128px; }
 .papers .w { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
 .p-c { background: var(--bg); border: 1px solid var(--soft); padding: 36px clamp(22px, 2.4vw, 34px) 30px; display: flex; flex-direction: column; }
+.p-c:target { box-shadow: inset 0 3px 0 var(--rojo); }  /* la que se eligió en el submenú */
 .p-c h2 { font: 400 30px/1 Inst, Georgia, serif; text-transform: uppercase; margin-bottom: 24px; }
 .p-c h3 { font: 400 21px/1.2 Gara, Georgia, serif; text-wrap: pretty; }
 .p-c h3 a { text-decoration: none; }
@@ -354,6 +368,9 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   #main-nav.abierto { display: block; }
   #main-nav ul { flex-direction: column; gap: 0; padding: 4px clamp(20px, 4vw, 48px) 14px; }
   #main-nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--soft); font-size: 14px; }
+  #main-nav .con-sub > a { border-bottom: 0; padding-bottom: 6px; }
+  #main-nav .sub { display: flex; flex-flow: row wrap; gap: 0 22px; padding: 0 0 8px; border-bottom: 1px solid var(--soft); }
+  #main-nav .sub a { border-bottom: 0; padding: 10px 0; font-size: 14px; }
   .papers .w, .serie { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
@@ -443,6 +460,8 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+  #main-nav .sub { transition: visibility 0s .14s !important; }  /* sin esta espera el submenú se cierra antes de que el teclado entre */
+  #main-nav .con-sub:not(.cerrado):is(:hover, :has(:focus-visible)) > .sub { transition: none !important; }
 }
 </style>
 </head>
@@ -457,10 +476,10 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       <a href="../" class="logo serif" aria-label="Roberto Estrada, inicio">Roberto Estrada<b class="punto">.</b></a>
       <nav id="main-nav" aria-label="Menú principal">
         <ul>
-          <li><a href="../#temas">Temas</a></li>
+          <li class="con-sub"><a href="../#temas">Temas</a><ul class="sub" aria-label="Temas"><li style="--c:#7EC8F2"><a href="../#fisica">Física</a></li><li style="--c:#F2B04B"><a href="../#matematicas">Matemáticas</a></li><li style="--c:#4FD1B8"><a href="../#ia">IA</a></li><li style="--c:#8BD86F"><a href="../#programacion">Programación</a></li></ul></li>
           <li><a href="../#proyectos">Proyectos</a></li>
           <li><a href="../#series">Series</a></li>
-          <li><a href="../#papers">Investigación</a></li>
+          <li class="con-sub"><a href="../#papers">Investigación</a><ul class="sub" aria-label="Investigación"><li><a href="../#mi-investigacion">Mi investigación</a></li><li><a href="../#papers-que-me-interesan">Papers que me interesan</a></li><li><a href="../#pregunta-abierta">Pregunta abierta</a></li></ul></li>
           <li><a href="../#contacto">Contacto</a></li>
           <li class="solo-cel"><a href="./" aria-current="page">Marcas</a></li>
           <li class="solo-cel"><a href="https://robertoestradah.github.io/Portafolio/">Portafolio</a></li>
@@ -576,6 +595,15 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("abierto")) { cerrar(); menu.focus(); } });
     document.addEventListener("click", function (e) { if (!e.target.closest("#site-header")) cerrar(); });
 
+    // Submenús: se cierran al elegir o con Escape, y vuelven a abrir cuando se entra otra vez
+    var subs = [].slice.call(nav.querySelectorAll(".con-sub"));
+    subs.forEach(function (li) {
+      li.addEventListener("click", function () { li.classList.add("cerrado"); });
+      li.addEventListener("pointerenter", function () { li.classList.remove("cerrado"); });
+      li.addEventListener("focusin", function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove("cerrado"); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") subs.forEach(function (li) { li.classList.add("cerrado"); }); });
+
     // Clips de 10 s: con mouse, al pasar por la tarjeta; en pantallas táctiles, cuando la tarjeta está a la vista; con clic o teclado, siempre.
     // «Reducir movimiento» solo quita el arranque solo de las pantallas táctiles: con mouse el clip es chico, lo pide quien apunta y se detiene al salir
     // (Windows activa ese ajuste con «Efectos de animación» apagado, y así nadie vería los clips).
@@ -643,6 +671,21 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         e.preventDefault(); n = tabs[(n + tabs.length) % tabs.length]; abre(n); n.focus();
       });
     });
+
+    // Enlaces a un tema o a una tarjeta de Investigación (#matematicas, #mi-investigacion): abre el tema y, en computadora, deja su sección completa a la vista
+    var compu = matchMedia("(min-width: 1101px) and (min-height: 640px)");
+    function ir() {
+      var d = document.getElementById(location.hash.slice(1)), tema = d && d.matches(".exp");
+      if (!tema && !(d && d.matches(".p-c"))) return;
+      var s = d.closest(".pantalla");
+      if (tema) {
+        abre(document.getElementById(d.getAttribute("aria-labelledby")));
+        d.style.scrollMarginTop = d.getBoundingClientRect().top - s.getBoundingClientRect().top + "px";  // al cargar, el navegador también busca el panel: que se detenga en el título
+      }
+      (tema || compu.matches ? s : d).scrollIntoView();
+    }
+    addEventListener("hashchange", ir); ir();
+    nav.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) ir(); });
 
     // Videos: se abren en una ventana de la página. Sin JavaScript, el enlace lleva al archivo.
     document.querySelectorAll("[data-v]").forEach(function (a) {
