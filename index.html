@@ -272,6 +272,15 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .p-l { margin-top: auto; padding-top: 30px; }
 .p-l a { display: inline-block; font: 600 14px/1 Montserrat, system-ui, sans-serif; text-decoration: none; border-bottom: 2px solid var(--rojo); padding: 6px 0 7px; }
 .p-l a:hover { color: var(--rojo-txt); }
+.estado { border: 1px solid var(--soft); padding: 16px 18px 14px; margin-top: 24px; font: 600 11.5px/1 Montserrat, system-ui, sans-serif; }
+.estado ol { list-style: none; display: flex; justify-content: space-between; position: relative; margin-top: 16px; }
+.estado ol::before { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; border-top: 1px solid var(--faint); }
+.estado li { position: relative; padding-top: 20px; color: var(--faint); }
+.estado li::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid var(--faint); }
+.estado li:nth-child(2)::before { left: calc(50% - 5px); }
+.estado li:nth-child(3)::before { left: auto; right: 0; }
+.estado [aria-current] { color: var(--rojo-txt); }
+.estado [aria-current]::before { background: var(--rojo); border-color: var(--rojo); }
 .nw { white-space: nowrap; }
 @media (min-width: 601px) { .corte { display: none; } }  /* la frase del inicio corta en dos líneas limpias solo en celular */
 
@@ -452,7 +461,9 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .p-c .p-t { font-size: clamp(24px, 3.7vh, 28px); margin-top: clamp(12px, 2.2vh, 20px); }
   .p-f + .p-f { margin-top: clamp(14px, 2.6vh, 24px); }
   .p-n { font-size: clamp(16.5px, 2.4vh, 18px); line-height: 1.45; margin-top: clamp(10px, 1.9vh, 16px); }
+  .estado { padding: 14px 18px 12px; margin-top: clamp(14px, 2.6vh, 24px); }
   .p-l { padding-top: clamp(12px, 2.6vh, 30px); }
+  @media (max-height: 760px) { .p-f + .p-f { margin-top: 10px; } .estado { padding: 10px 14px 9px; margin-top: 14px; } .estado ol { margin-top: 10px; } .estado li { padding-top: 16px; } .p-l { padding-top: 8px; } }  /* en pantallas bajas Investigación se compacta para que quepa la barra del paper */
 
   /* Contacto comparte pantalla con el pie (118 px) */
   #contacto { min-height: calc(100svh - 190px); }
@@ -602,12 +613,12 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       <article class="p-c" id="mi-investigacion">
         <h2>Mi investigación</h2>
         <div class="p-f cartel"><img src="assets/arte/cartel-2026.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.25765667" title="Solución mesh-free de la ecuación de Helmholtz mediante redes neuronales físicamente informadas (PINN-SIREN)" target="_blank" rel="noopener noreferrer">Redes neuronales para la ecuación de Helmholtz</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Ensenada, 2026</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2023.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22550847" title="Generación de sonido mediante efecto termoacústico empleando óxido de grafeno" target="_blank" rel="noopener noreferrer">Sonido con calor y óxido de grafeno</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Morelia, 2023</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2022.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22552100" target="_blank" rel="noopener noreferrer">Los colores están por todos lados</a></h3><p class="p-m"><i>Póster</i> XXXII Foro de Física<br>UJAT, 2022</p></div></div>
-        <p class="p-n">Mi primer paper va en escritura.</p>
+        <div class="estado"><p>Mi primer paper</p><ol><li aria-current="step">Escritura</li><li>Revisión</li><li>Publicado</li></ol></div>
         <p class="p-l"><a href="#tesis">Ver mi tesis</a></p>
       </article>
       <article class="p-c" id="papers-que-me-interesan">
         <h2>Papers que me interesan</h2>
-        <div class="p-f"><img src="assets/arte/paper-burgers.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1016/j.jcp.2018.10.045" title="Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations" target="_blank" rel="noopener noreferrer">Redes neuronales que respetan la física</a></h3><p class="p-m"><i>De</i> Raissi, Perdikaris y Karniadakis<br>J. Comput. Phys., 2019</p></div></div><div class="p-f"><img src="assets/arte/paper-siren.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://arxiv.org/abs/2006.09661" title="Implicit Neural Representations with Periodic Activation Functions" target="_blank" rel="noopener noreferrer">Una red neuronal hecha de senos</a></h3><p class="p-m"><i>De</i> Sitzmann y otros<br>NeurIPS, 2020</p></div></div><div class="p-f"><img src="assets/arte/paper-goodman.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1364/JOSA.66.001145" title="Some fundamental properties of speckle" target="_blank" rel="noopener noreferrer">Por qué la luz de un láser se ve granulada</a></h3><p class="p-m"><i>De</i> Goodman<br>J. Opt. Soc. Am., 1976</p></div></div>
+        <div class="p-f"><img src="assets/arte/paper-burgers.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1016/j.jcp.2018.10.045" title="Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations" target="_blank" rel="noopener noreferrer">Redes neuronales que respetan la física</a></h3><p class="p-m"><i>De</i> Raissi, Perdikaris y Karniadakis<br>J. Comput. Phys., 2019</p></div></div><div class="p-f"><img src="assets/arte/paper-siren.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://arxiv.org/abs/2006.09661" title="Implicit Neural Representations with Periodic Activation Functions" target="_blank" rel="noopener noreferrer">Una red neuronal hecha de senos</a></h3><p class="p-m"><i>De</i> Sitzmann y otros<br>NeurIPS, 2020</p></div></div><div class="p-f"><img src="assets/arte/paper-goodman.jpg" alt="" width="290" height="290" loading="lazy"><div><h3><a href="https://doi.org/10.1364/JOSA.66.001145" title="Some fundamental properties of speckle" target="_blank" rel="noopener noreferrer">Las matemáticas del speckle</a></h3><p class="p-m"><i>De</i> Goodman<br>J. Opt. Soc. Am., 1976</p></div></div>
         <p class="p-l"><a href="mailto:robertohernandezestrd@gmail.com?subject=Te%20recomiendo%20un%20paper&amp;body=Hola%2C%20Roberto%3A%0A%0APaper%20%28t%C3%ADtulo%20o%20enlace%29%3A%0APor%20qu%C3%A9%20te%20lo%20recomiendo%3A%0A">Recomiéndame uno</a></p>
       </article>
       <article class="p-c" id="pregunta-abierta">
