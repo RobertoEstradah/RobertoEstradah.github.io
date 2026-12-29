@@ -463,6 +463,12 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   #contacto { min-height: calc(100svh - 190px); }
   main:has(.pantalla) + .pie { margin-top: 0; height: 118px; }
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Entrada al deslizar: cada bloque sube y aparece una vez; scripts añade .sube y luego .visto */
+  .sube:not(.visto) { opacity: 0; }
+  .sube.visto { animation: sube .7s cubic-bezier(.23, 1, .32, 1) var(--d, 0s) backwards; }
+  @keyframes sube { from { opacity: 0; transform: translateY(18px); } }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
@@ -774,6 +780,18 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       d.addEventListener("close", function () { d.querySelector("video").pause(); });
       d.addEventListener("click", function (e) { if (e.target === d) d.close(); });  // clic fuera de la ventana
     });
+
+    // Entrada al deslizar: sin JS o con «reducir movimiento» todo queda visible desde el inicio
+    if (!quieto.matches && "IntersectionObserver" in window) {
+      var ioSube = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visto"); ioSube.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll("main > section:not(#inicio) :is(.cab, .hola > *, .reglas, .pestanas, .fila > li, .laser-txt > div, .serie article, .serie ol > li, .p-c, .contacto-pie)").forEach(function (el) {
+        var i = [].indexOf.call(el.parentNode.children, el);
+        el.style.setProperty("--d", Math.min(i, 4) * 0.08 + "s");  // los hermanos entran en cascada
+        el.classList.add("sube"); ioSube.observe(el);
+      });
+    }
 
     // Menú: marca la sección visible
     var enlaces = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
