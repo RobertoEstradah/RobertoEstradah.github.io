@@ -270,6 +270,25 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .p-l { margin-top: auto; padding-top: 30px; }
 .p-l a { display: inline-block; font: 600 14px/1 Montserrat, system-ui, sans-serif; text-decoration: none; border-bottom: 2px solid var(--rojo); padding: 6px 0 7px; }
 .p-l a:hover { color: var(--rojo-txt); }
+/* Línea de tiempo de los carteles */
+.linea { position: relative; }
+.linea::before { content: ""; position: absolute; left: -15px; top: 11px; bottom: 0; width: 1px; background: linear-gradient(var(--rojo) 70%, transparent); transform-origin: top; }
+.linea .cartel { position: relative; }
+.linea .cartel::before { content: ""; position: absolute; left: -18px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--rojo); }
+.estado ol::before { transform-origin: left; }
+/* Subrayado a mano de las fechas de Series */
+.fecha { position: relative; white-space: nowrap; }
+.fecha svg { position: absolute; left: -6%; bottom: -.34em; width: 112%; height: .5em; overflow: visible; fill: none; stroke: var(--panel-rojo); stroke-width: 2.4; stroke-linecap: round; }
+.fecha path { stroke-dasharray: 1; }
+/* Nombre de la portada: un renglón por bloque, con máscara para que cada uno suba desde abajo */
+.nombre .l { display: block; clip-path: inset(-.4em -.3em 0 -.3em); }
+/* Cambio de tema con View Transitions */
+.con-js .exp:not([hidden]) { view-transition-name: tema; }
+::view-transition-old(tema) { animation: vt-sale .2s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(tema) { animation: vt-entra .34s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes vt-sale { to { opacity: 0; transform: translateX(calc(var(--vt-dir, 1) * -28px)); } }
+@keyframes vt-entra { from { opacity: 0; transform: translateX(calc(var(--vt-dir, 1) * 28px)); } }
+@supports (view-transition-name: none) { .con-js .exp { animation: none; } }
 .estado { border: 1px solid var(--soft); padding: 16px 18px 14px; margin-top: 24px; font: 600 11.5px/1 Montserrat, system-ui, sans-serif; }
 .estado ol { list-style: none; display: flex; justify-content: space-between; position: relative; margin-top: 16px; }
 .estado ol::before { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; border-top: 1px solid var(--faint); }
@@ -472,6 +491,37 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .sube:not(.visto) { opacity: 0; }
   .sube.visto { animation: sube .7s cubic-bezier(.23, 1, .32, 1) var(--d, 0s) backwards; }
   @keyframes sube { from { opacity: 0; transform: translateY(18px); } }
+
+  /* Speckle vivo: el patrón y una copia girada se desplazan y se funden despacio; las manchas nacen y se apagan como en un láser real */
+  .hero-arte::before { content: ""; position: absolute; inset: -6%; opacity: 0; background: url(assets/arte/speckle-rojo.jpg) 50% 50% / cover; animation: hierve-b 21s ease-in-out infinite alternate; }
+  .hero-arte img:not(.figura) { inset: -6%; width: 112%; height: 112%; max-width: none; mix-blend-mode: lighten; animation: hierve-a 13s ease-in-out infinite alternate; }
+  @keyframes hierve-a { 0% { transform: none; opacity: 1; } 50% { opacity: .6; } 100% { transform: translate(-2.5%, 1.5%) scale(1.04); opacity: .95; } }
+  @keyframes hierve-b { 0% { transform: rotate(180deg); opacity: 0; } 50% { opacity: .55; } 100% { transform: rotate(180deg) translate(2%, -2%) scale(1.05); opacity: .1; } }
+
+  /* Nombre que se arma (aparece() de RE:CORTE): cada renglón sube tras una máscara y el punto rojo llega al final */
+  .nombre .l > span { display: inline-block; animation: arma .9s cubic-bezier(.23, 1, .32, 1) calc(.1s + var(--i, 0) * .11s) backwards; }
+  .nombre .l:nth-child(2) > span { --i: 1; }
+  .nombre .l:nth-child(3) > span { --i: 2; }
+  .nombre .punto { display: inline-block; transform-origin: 50% 85%; animation: punto .5s cubic-bezier(.34, 1.56, .64, 1) .8s backwards; }
+  @keyframes arma { from { transform: translateY(105%); } }
+  @keyframes punto { from { transform: scale(0); } }
+
+  /* Subrayado a mano: la fecha clave de cada capítulo se subraya cuando el capítulo ya entró */
+  .sube:not(.visto) .fecha path { stroke-dashoffset: 1; }
+  .sube.visto .fecha path { animation: traza .6s cubic-bezier(.65, 0, .35, 1) .55s backwards; }
+  @keyframes traza { from { stroke-dashoffset: 1; } }
+
+  /* Línea de tiempo: avanza con el scroll de 2026 a 2022 y cada cartel enciende su punto; el estado del paper se llena igual */
+  @supports (animation-timeline: view()) {
+    .linea, .estado { view-timeline: --tl; }
+    .linea::before, .estado ol::before { animation: crece linear both; animation-timeline: --tl; animation-range: cover 5% cover 40%; }
+    .linea .cartel::before, .estado li::before { animation: prende linear both; animation-timeline: --tl; }
+    .linea .cartel:nth-child(1)::before, .estado li:nth-child(1)::before { animation-range: cover 5% cover 10%; }
+    .linea .cartel:nth-child(2)::before, .estado li:nth-child(2)::before { animation-range: cover 18% cover 23%; }
+    .linea .cartel:nth-child(3)::before, .estado li:nth-child(3)::before { animation-range: cover 32% cover 37%; }
+    @keyframes crece { from { transform: scale(0); } }
+    @keyframes prende { from { transform: scale(0); } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -517,7 +567,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   <section id="inicio" class="partido hero pantalla">
     <div class="panel">
       <span class="k">Físico computacional<span class="sep"> · </span><br class="corte">Divulgador · México</span>
-      <h1 class="nombre">Roberto <br>Hernández <br>Estrada<b class="punto">.</b></h1>
+      <h1 class="nombre"><span class="l"><span>Roberto</span></span> <span class="l"><span>Hernández</span></span> <span class="l"><span>Estrada<b class="punto">.</b></span></span></h1>
       <p class="frase">La física cabe en un minuto.</p>
       <p>Soy físico computacional. Hago videos cortos de física, matemáticas, IA y programación.</p>
       <div class="acciones">
@@ -595,12 +645,12 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
             <figcaption>Urbain Le Verrier, el mapa de estrellas de Carl Bremiker y Neptuno visto por la Voyager 2 (NASA).</figcaption>
           </figure>
           <span class="k">Capítulo 1 · Astronomía</span><h3>Neptuno se encontró con papel y tinta</h3>
-          <p>En 1846, Le Verrier calculó dónde tenía que estar un planeta que nadie había reconocido. Galle apuntó el telescopio y ahí estaba.</p>
+          <p>En <span class="fecha">1846<svg aria-hidden="true" viewBox="0 0 44 10" preserveAspectRatio="none"><path d="M1.5 6.8C10 4.6 24 7.9 42.5 4.2" pathLength="1"/></svg></span>, Le Verrier calculó dónde tenía que estar un planeta que nadie había reconocido. Galle apuntó el telescopio y ahí estaba.</p>
           <p class="enlaces"><a class="mas" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-label="Ver el video: Neptuno se encontró con papel y tinta, 0:55">Ver el video · 0:55</a><a class="mas" href="https://archive.org/details/59LeVerrier/page/n12/mode/1up" target="_blank" rel="noopener noreferrer">Leer el paper de 1846 <span aria-hidden="true">↗</span></a></p>
         </article>
         <ol start="2">
-          <li><img src="assets/arte/serie-zeeman.jpg" alt="Retrato de Pieter Zeeman" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 2 · Física</span><h3>Un imán partió la luz</h3><p>Faraday lo intentó en 1862 y no vio nada. Zeeman lo repitió en 1896.</p><a class="mas" href="assets/videos/zeeman.mp4" data-v="zeeman" aria-label="Ver el video: Un imán partió la luz, 1:19">Ver el video · 1:19</a></div></li>
-          <li><img src="assets/arte/serie-arago.jpg" alt="Retrato de François Arago" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 3 · Óptica</span><h3>La sombra que brillaba</h3><p>En 1818, Poisson quiso tumbar la teoría de Fresnel con una cuenta. Arago hizo el experimento y la cuenta tenía razón.</p><a class="mas" href="assets/videos/arago.mp4" data-v="arago" aria-label="Ver el video: La sombra que brillaba, 1:12">Ver el video · 1:12</a></div></li>
+          <li><img src="assets/arte/serie-zeeman.jpg" alt="Retrato de Pieter Zeeman" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 2 · Física</span><h3>Un imán partió la luz</h3><p>Faraday lo intentó en 1862 y no vio nada. Zeeman lo repitió en <span class="fecha">1896<svg aria-hidden="true" viewBox="0 0 44 10" preserveAspectRatio="none"><path d="M1.5 6.8C10 4.6 24 7.9 42.5 4.2" pathLength="1"/></svg></span>.</p><a class="mas" href="assets/videos/zeeman.mp4" data-v="zeeman" aria-label="Ver el video: Un imán partió la luz, 1:19">Ver el video · 1:19</a></div></li>
+          <li><img src="assets/arte/serie-arago.jpg" alt="Retrato de François Arago" width="300" height="403" loading="lazy"><div><span class="k">Capítulo 3 · Óptica</span><h3>La sombra que brillaba</h3><p>En <span class="fecha">1818<svg aria-hidden="true" viewBox="0 0 44 10" preserveAspectRatio="none"><path d="M1.5 6.8C10 4.6 24 7.9 42.5 4.2" pathLength="1"/></svg></span>, Poisson quiso tumbar la teoría de Fresnel con una cuenta. Arago hizo el experimento y la cuenta tenía razón.</p><a class="mas" href="assets/videos/arago.mp4" data-v="arago" aria-label="Ver el video: La sombra que brillaba, 1:12">Ver el video · 1:12</a></div></li>
         </ol>
       </div>
     </div>
@@ -610,7 +660,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     <div class="w">
       <article class="p-c" id="mi-investigacion">
         <h2>Mi investigación</h2>
-        <div class="p-f cartel"><img src="assets/arte/cartel-2026.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.25765667" title="Solución mesh-free de la ecuación de Helmholtz mediante redes neuronales físicamente informadas (PINN-SIREN)" target="_blank" rel="noopener noreferrer">Redes neuronales para la ecuación de Helmholtz</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Ensenada, 2026</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2023.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22550847" title="Generación de sonido mediante efecto termoacústico empleando óxido de grafeno" target="_blank" rel="noopener noreferrer">Sonido con calor y óxido de grafeno</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Morelia, 2023</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2022.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22552100" target="_blank" rel="noopener noreferrer">Los colores están por todos lados</a></h3><p class="p-m"><i>Póster</i> XXXII Foro de Física<br>UJAT, 2022</p></div></div>
+        <div class="linea"><div class="p-f cartel"><img src="assets/arte/cartel-2026.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.25765667" title="Solución mesh-free de la ecuación de Helmholtz mediante redes neuronales físicamente informadas (PINN-SIREN)" target="_blank" rel="noopener noreferrer">Redes neuronales para la ecuación de Helmholtz</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Ensenada, 2026</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2023.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22550847" title="Generación de sonido mediante efecto termoacústico empleando óxido de grafeno" target="_blank" rel="noopener noreferrer">Sonido con calor y óxido de grafeno</a></h3><p class="p-m"><i>Póster</i> Congreso Nacional de Física<br>Morelia, 2023</p></div></div><div class="p-f cartel"><img src="assets/arte/cartel-2022.jpg" alt="" width="240" height="320" loading="lazy"><div><h3><a href="https://doi.org/10.5281/zenodo.22552100" target="_blank" rel="noopener noreferrer">Los colores están por todos lados</a></h3><p class="p-m"><i>Póster</i> XXXII Foro de Física<br>UJAT, 2022</p></div></div></div>
         <div class="estado"><p>Mi primer paper</p><ol><li aria-current="step">Escritura</li><li>Revisión</li><li>Publicado</li></ol></div>
         <p class="p-l"><a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer">Ver el código de mi tesis</a></p>
       </article>
@@ -748,13 +798,20 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         document.getElementById(o.getAttribute("aria-controls")).hidden = !si;
       });
     }
+    // Al cambiar de tema, el panel se desliza hacia el lado de la pestaña elegida (View Transitions; sin soporte o con «reducir movimiento», cambia directo)
+    function cambia(t) {
+      var antes = tabs.indexOf(document.querySelector('[role="tab"][aria-selected="true"]'));
+      if (!document.startViewTransition || quieto.matches || tabs.indexOf(t) === antes) return abre(t);
+      r.style.setProperty("--vt-dir", tabs.indexOf(t) > antes ? 1 : -1);
+      document.startViewTransition(function () { abre(t); });
+    }
     if (tabs.length) { r.classList.add("con-js"); abre(tabs[0]); }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { abre(t); });
+      t.addEventListener("click", function () { cambia(t); });
       t.addEventListener("keydown", function (e) {
         var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
         if (n === undefined) return;
-        e.preventDefault(); n = tabs[(n + tabs.length) % tabs.length]; abre(n); n.focus();
+        e.preventDefault(); n = tabs[(n + tabs.length) % tabs.length]; cambia(n); n.focus();
       });
     });
 
