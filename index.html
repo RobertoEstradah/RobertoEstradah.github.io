@@ -223,6 +223,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .cielo img, .cielo svg { grid-area: 1 / 1; height: auto; }
 .cielo img { width: 58%; max-width: 250px; clip-path: circle(42%); }
 .cielo svg { width: 72%; max-width: 310px; }
+.cielo path { stroke-dasharray: 1; }
 .serie h3 { font: 400 clamp(28px, 2.7vw, 38px)/1.05 Inst, Georgia, serif; text-transform: uppercase; margin: 10px 0; text-wrap: balance; }
 .serie article p { max-width: 36em; }
 .serie ol { list-style: none; }
@@ -512,6 +513,21 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   @keyframes arma { from { transform: translateY(105%); } }
   @keyframes punto { from { transform: scale(0); } }
 
+  /* Pausa del speckle cuando la portada no se ve (scripts pone .fuera) */
+  .hero-arte.fuera::before, .hero-arte.fuera img:not(.figura) { animation-play-state: paused; }
+
+  /* Círculo de Neptuno: el trazo rojo se dibuja a mano cuando entra el capítulo 1, antes de subrayar la fecha */
+  .sube:not(.visto) .cielo path { stroke-dashoffset: 1; }
+  .sube.visto .cielo path { animation: traza 1.1s cubic-bezier(.65, 0, .35, 1) .35s backwards; }
+
+  /* Flechas con intención: al pasar el mouse, la flecha sale hacia donde apunta y vuelve a entrar por el lado contrario */
+  @media (hover: hover) {
+    :is(.tipos, .redes) a:is(:hover, :focus-visible) i { transform: translate(3px, -3px); animation: flecha .5s cubic-bezier(.65, 0, .35, 1); }
+    .tipos a[href="marcas/"]:is(:hover, :focus-visible) i { transform: translateX(4px); animation-name: flecha-der; }
+    @keyframes flecha { 0% { transform: none; } 45% { transform: translate(.8em, -.8em); opacity: 0; } 46% { transform: translate(-.8em, .8em); opacity: 0; } }
+    @keyframes flecha-der { 0% { transform: none; } 45% { transform: translateX(.9em); opacity: 0; } 46% { transform: translateX(-.9em); opacity: 0; } }
+  }
+
   /* Subrayado a mano: la fecha clave de cada capítulo se subraya cuando el capítulo ya entró */
   .sube:not(.visto) .fecha path { stroke-dashoffset: 1; }
   .sube.visto .fecha path { animation: traza .6s cubic-bezier(.65, 0, .35, 1) .55s backwards; }
@@ -678,7 +694,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
               <img src="assets/arte/serie-leverrier.jpg" alt="Grabado de Urbain Le Verrier" width="600" height="806" loading="lazy">
               <div class="cielo">
                 <img src="assets/arte/serie-neptuno.jpg" alt="Neptuno sobre un mapa de estrellas" width="560" height="560" loading="lazy">
-                <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M52 4C22 3 3 25 5 52s24 45 49 43 43-23 41-48S74 2 44 8" fill="none" stroke="#FF4B3E" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 100 100"><path d="M52 4C22 3 3 25 5 52s24 45 49 43 43-23 41-48S74 2 44 8" pathLength="1" fill="none" stroke="#FF4B3E" stroke-width="1.8" stroke-linecap="round"/></svg>
               </div>
               <a class="tapa" href="assets/videos/neptuno.mp4" data-v="neptuno" aria-hidden="true" tabindex="-1"><span class="seg">▶ 0:55</span></a>
             </div>
@@ -896,6 +912,10 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         el.classList.add("sube"); ioSube.observe(el);
       });
     }
+
+    // Speckle: se pausa cuando la portada sale de la pantalla
+    var arte = document.querySelector(".hero-arte");
+    if (arte && "IntersectionObserver" in window) new IntersectionObserver(function (es) { arte.classList.toggle("fuera", !es[0].isIntersecting); }).observe(arte);
 
     // Tipografía cinética. Sin JS o con «reducir movimiento» el texto queda tal cual; los lectores de pantalla leen la copia .sr
     if (!quieto.matches) {
