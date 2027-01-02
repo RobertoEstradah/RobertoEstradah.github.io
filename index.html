@@ -336,6 +336,10 @@ html:not(.con-js) .cumple { display: none; }
 @keyframes vt-sale { to { opacity: 0; transform: translateX(calc(var(--vt-dir, 1) * -28px)); } }
 @keyframes vt-entra { from { opacity: 0; transform: translateX(calc(var(--vt-dir, 1) * 28px)); } }
 @supports (view-transition-name: none) { .con-js .exp { animation: none; } }
+/* Cambio de tema en círculo: la página entera es una sola capa y nada hace su transición de color por su cuenta */
+html.cambia-tema::view-transition-old(root), html.cambia-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.cambia-tema .exp { view-transition-name: none !important; }
+html.cambia-tema *:not(.theme-icon, .theme-icon *) { transition: none !important; }
 .estado { border: 1px solid var(--soft); padding: 16px 18px 14px; margin-top: 24px; font: 600 11.5px/1 Montserrat, system-ui, sans-serif; }
 .estado ol { list-style: none; display: flex; justify-content: space-between; position: relative; margin-top: 16px; }
 .estado ol::before { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; border-top: 1px solid var(--faint); }
@@ -840,8 +844,21 @@ html:not(.con-js) .cumple { display: none; }
     tema.setAttribute("aria-pressed", r.getAttribute("data-theme") === "dark");
     tema.addEventListener("click", function () {
       var t = r.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      r.setAttribute("data-theme", t); tema.setAttribute("aria-pressed", t === "dark");
-      try { localStorage.setItem("theme", t); } catch (e) {}
+      var pon = function () {
+        r.setAttribute("data-theme", t); tema.setAttribute("aria-pressed", t === "dark");
+        try { localStorage.setItem("theme", t); } catch (e) {}
+      };
+      // El tema nuevo se abre en círculo desde el botón (View Transitions); sin soporte o con «reducir movimiento», cambia directo
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return pon();
+      var b = tema.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2,
+          radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      r.classList.add("cambia-tema");
+      var vt = document.startViewTransition(pon);
+      vt.ready.then(function () {
+        r.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radio + "px at " + x + "px " + y + "px)"] },
+          { duration: 600, easing: "cubic-bezier(.65, 0, .35, 1)", pseudoElement: "::view-transition-new(root)" });
+      });
+      vt.finished.then(function () { r.classList.remove("cambia-tema"); });
     });
 
     var menu = document.getElementById("menu-toggle"), nav = document.getElementById("main-nav");
