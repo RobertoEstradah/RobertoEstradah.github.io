@@ -521,6 +521,13 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   @keyframes recorte { from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); } to { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); } }
   @keyframes asienta { from { transform: scale(1.08); } }
 
+  /* Empuje de cámara (punch-in de RE:CORTE): al dejar la portada, la foto se acerca un poco, ligada al scroll */
+  @supports (animation-timeline: view()) {
+    .hero-arte { view-timeline: --foto; }
+    .hero-arte .figura { transform-origin: 65% 100%; animation: empuja linear both; animation-timeline: --foto; animation-range: exit 0% exit 100%; }
+    @keyframes empuja { to { transform: scale(1.12); } }
+  }
+
   /* Pausa del speckle cuando la portada no se ve (scripts pone .fuera) */
   .hero-arte.fuera::before, .hero-arte.fuera img:not(.figura) { animation-play-state: paused; }
 
