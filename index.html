@@ -274,6 +274,8 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pa { display: inline-block; white-space: nowrap; }
 .le { display: inline-block; }
+.p-t .le { position: relative; }
+.ola { white-space: nowrap; }
 /* Línea de tiempo de los carteles */
 .linea { position: relative; }
 .linea::before { content: ""; position: absolute; left: -15px; top: 11px; bottom: 0; width: 1px; background: linear-gradient(var(--rojo) 70%, transparent); transform-origin: top; }
@@ -516,9 +518,24 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   @keyframes traza { from { stroke-dashoffset: 1; } }
 
   /* Títulos letra por letra: cada letra sube y se endereza en cascada cuando el título entra */
-  .sube:not(.visto) .le { opacity: 0; }
-  .visto .le { animation: letra .6s cubic-bezier(.23, 1, .32, 1) calc(var(--d, 0s) + .1s + var(--n) * .028s) backwards; }
+  .sube:not(.visto) :is(h2, .p-t) .le { opacity: 0; }
+  .visto h2 .le { animation: letra .6s cubic-bezier(.23, 1, .32, 1) calc(var(--d, 0s) + .1s + var(--n) * .028s) backwards; }
   @keyframes letra { from { opacity: 0; transform: translateY(.4em) rotate(5deg); } }
+
+  /* Máquina de escribir: la pregunta abierta se teclea con un cursor rojo que avanza y parpadea al final */
+  .visto .p-t .le { animation: teclea 1ms calc(var(--d, 0s) + .35s + var(--n) * 55ms) backwards; }
+  .p-t .le::after { content: ""; position: absolute; right: -2px; top: .12em; bottom: .08em; width: 2px; background: var(--rojo); opacity: 0; }
+  .visto .p-t .le::after { animation: cursor 55ms calc(var(--d, 0s) + .35s + var(--n) * 55ms); }
+  .visto .p-t .ult::after { animation: parpadea 1s linear calc(var(--d, 0s) + .35s + var(--n) * 55ms) 4; }
+  @keyframes teclea { from { visibility: hidden; } }
+  @keyframes cursor { from, to { opacity: 1; } }
+  @keyframes parpadea { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  /* Ola: al pasar el mouse por un botón, sus letras suben y bajan una tras otra */
+  @media (hover: hover) {
+    .pill:is(:hover, :focus-visible) .ola .le { animation: ola .45s cubic-bezier(.34, 1.56, .64, 1) calc(var(--n) * 28ms); }
+    @keyframes ola { 40% { transform: translateY(-3px); } }
+  }
 
   /* Tesis: las palabras del párrafo se encienden una por una conforme baja el scroll */
   @supports (animation-timeline: view()) {
@@ -876,12 +893,25 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     // Tipografía cinética. Sin JS o con «reducir movimiento» el texto queda tal cual; los lectores de pantalla leen la copia .sr
     if (!quieto.matches) {
       // Títulos: cada letra en su caja, las palabras sin partirse; la animación la dispara .visto
-      document.querySelectorAll(".cab h2, .laser-txt h2").forEach(function (h) {
+      document.querySelectorAll(".cab h2, .laser-txt h2, .p-t").forEach(function (h) {
         var n = 0, txt = h.textContent;
         h.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + txt.split(" ").map(function (w) {
           return '<span class="pa">' + w.split("").map(function (c) { return '<span class="le" style="--n:' + n++ + '">' + c + "</span>"; }).join("") + "</span>";
         }).join(" ") + "</span>";
         h.firstChild.textContent = txt;
+        var ult = h.querySelectorAll(".le"); ult[ult.length - 1].classList.add("ult");
+      });
+      // Botones: sus letras hacen una ola al pasar el mouse (el ícono y la flecha no se tocan)
+      document.querySelectorAll(".pill").forEach(function (b) {
+        var n = 0;
+        [].slice.call(b.childNodes).forEach(function (nd) {
+          var t = nd.textContent.trim();
+          if (nd.nodeType !== 3 || !t) return;
+          var e = document.createElement("span");
+          e.innerHTML = '<span class="sr"></span><span class="ola" aria-hidden="true">' + t.split("").map(function (c) { return c === " " ? " " : '<span class="le" style="--n:' + n++ + '">' + c + "</span>"; }).join("") + "</span>";
+          e.firstChild.textContent = t;
+          b.replaceChild(e, nd);
+        });
       });
       // Tesis: una caja por palabra con su lugar en el párrafo (0 a 1) para que se enciendan en orden
       var pt = document.querySelector(".laser-txt p");
