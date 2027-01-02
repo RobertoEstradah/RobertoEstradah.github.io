@@ -513,6 +513,14 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   @keyframes arma { from { transform: translateY(105%); } }
   @keyframes punto { from { transform: scale(0); } }
 
+  /* Barrido de recorte (el corte inclinado del isotipo de RE:CORTE): la imagen se descubre con un borde diagonal y se asienta */
+  .c-arte.sube { overflow: hidden; }
+  .c-arte.sube:not(.visto) { opacity: 1; clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); }
+  .c-arte.sube.visto { animation: recorte .9s cubic-bezier(.77, 0, .18, 1) var(--d, 0s) backwards; }
+  .c-arte.sube.visto img { animation: asienta 1.3s cubic-bezier(.23, 1, .32, 1) var(--d, 0s) backwards; }
+  @keyframes recorte { from { clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%); } to { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%); } }
+  @keyframes asienta { from { transform: scale(1.08); } }
+
   /* Pausa del speckle cuando la portada no se ve (scripts pone .fuera) */
   .hero-arte.fuera::before, .hero-arte.fuera img:not(.figura) { animation-play-state: paused; }
 
@@ -908,6 +916,11 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
       }, { rootMargin: "0px 0px -8% 0px" });
       document.querySelectorAll("main > section:not(#inicio) :is(.cab, .hola > *, .reglas, .pestanas, .fila > li, .laser-txt > div, .serie article, .serie ol > li, .p-c, .contacto-pie)").forEach(function (el) {
         var i = [].indexOf.call(el.parentNode.children, el);
+        // Tarjetas con imagen: entra cada pieza por separado; la imagen, con el barrido de recorte en vez de subir
+        if (el.matches(".fila > li") && el.querySelector(":scope > .c-arte")) {
+          [].forEach.call(el.children, function (h, j) { h.style.setProperty("--d", Math.min(i, 4) * 0.08 + j * 0.06 + "s"); h.classList.add("sube"); ioSube.observe(h); });
+          return;
+        }
         el.style.setProperty("--d", Math.min(i, 4) * 0.08 + "s");  // los hermanos entran en cascada
         el.classList.add("sube"); ioSube.observe(el);
       });
