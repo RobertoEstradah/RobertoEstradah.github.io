@@ -303,6 +303,8 @@ html:not(.con-js) .cumple { display: none; }
 .cumple .pill { cursor: pointer; background: none; color: var(--text); }
 .cumple .pill:hover { background: var(--text); color: var(--bg); }
 .cumple-r { min-height: 2.8em; margin-top: 10px; color: var(--muted); }
+/* Círculo de video junto al título de Series (Poisson, del capítulo 3), como una palabra más del titular */
+.circulo { display: inline-block; width: 1.1em; height: 1.1em; margin-left: .3em; vertical-align: -.16em; border-radius: 50%; object-fit: cover; background: #17181C; }
 /* Línea de tiempo de los carteles */
 .linea { position: relative; }
 .linea::before { content: ""; position: absolute; left: -15px; top: 11px; bottom: 0; width: 1px; background: linear-gradient(var(--rojo) 70%, transparent); transform-origin: top; }
@@ -554,6 +556,9 @@ html:not(.con-js) .cumple { display: none; }
     @keyframes empuja { to { transform: scale(1.12); } }
   }
 
+  /* El círculo de Series aparece con un golpe, justo después de las letras del título */
+  .visto .circulo { animation: punto .5s cubic-bezier(.34, 1.56, .64, 1) calc(var(--d, 0s) + .35s) backwards; }
+
   /* Pausa del speckle cuando la portada no se ve (scripts pone .fuera) */
   .hero-arte:is(.fuera, .detenido)::before, .hero-arte:is(.fuera, .detenido) img:not(.figura) { animation-play-state: paused; }
 
@@ -728,7 +733,7 @@ html:not(.con-js) .cumple { display: none; }
 
   <section id="series" class="banda pantalla" aria-labelledby="t-series">
     <div class="w">
-      <div class="cab"><h2 id="t-series">Series</h2><p>Historia de la física, contada con imágenes de archivo.</p></div>
+      <div class="cab"><h2 id="t-series">Series<video class="circulo" src="assets/arte/poisson.mp4" poster="assets/arte/poisson.jpg" width="160" height="160" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></h2><p>Historia de la física, contada con imágenes de archivo.</p></div>
       <div class="serie">
         <article>
           <figure>
@@ -967,12 +972,13 @@ html:not(.con-js) .cumple { display: none; }
     if (!quieto.matches) {
       // Títulos: cada letra en su caja, las palabras sin partirse; la animación la dispara .visto
       document.querySelectorAll(".cab h2, .p-t").forEach(function (h) {
-        var n = 0, txt = h.textContent;
+        var n = 0, txt = h.textContent.trim(), extra = h.querySelector(".circulo");  // el círculo de video de Series se conserva
         h.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + txt.split(" ").map(function (w) {
           return '<span class="pa">' + w.split("").map(function (c) { return '<span class="le" style="--n:' + n++ + '">' + c + "</span>"; }).join("") + "</span>";
         }).join(" ") + "</span>";
         h.firstChild.textContent = txt;
         var ult = h.querySelectorAll(".le"); ult[ult.length - 1].classList.add("ult");
+        if (extra) h.appendChild(extra);
       });
       // Titular de la tesis: entra palabra por palabra, como los subtítulos de los videos de RE:CORTE
       var ht = document.querySelector(".laser-txt h2");
@@ -1022,6 +1028,12 @@ html:not(.con-js) .cumple { display: none; }
         })(performance.now());
       });
     }
+
+    // Círculo de Series: corre solo mientras se ve (no con «reducir movimiento» ni ahorro de datos: queda la portada)
+    var circ = document.querySelector(".circulo");
+    if (circ && solos() && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = circ.play(); if (p) p.catch(function () {}); } else circ.pause();
+    }).observe(circ);
 
     // Botón de pausa del fondo de la portada
     var pa = document.querySelector(".pausa-arte");
