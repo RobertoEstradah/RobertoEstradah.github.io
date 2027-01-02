@@ -270,6 +270,10 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
 .p-l { margin-top: auto; padding-top: 30px; }
 .p-l a { display: inline-block; font: 600 14px/1 Montserrat, system-ui, sans-serif; text-decoration: none; border-bottom: 2px solid var(--rojo); padding: 6px 0 7px; }
 .p-l a:hover { color: var(--rojo-txt); }
+/* Texto solo para lectores de pantalla (la tipografía cinética parte el texto visible en letras) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pa { display: inline-block; white-space: nowrap; }
+.le { display: inline-block; }
 /* Línea de tiempo de los carteles */
 .linea { position: relative; }
 .linea::before { content: ""; position: absolute; left: -15px; top: 11px; bottom: 0; width: 1px; background: linear-gradient(var(--rojo) 70%, transparent); transform-origin: top; }
@@ -510,6 +514,18 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .sube:not(.visto) .fecha path { stroke-dashoffset: 1; }
   .sube.visto .fecha path { animation: traza .6s cubic-bezier(.65, 0, .35, 1) .55s backwards; }
   @keyframes traza { from { stroke-dashoffset: 1; } }
+
+  /* Títulos letra por letra: cada letra sube y se endereza en cascada cuando el título entra */
+  .sube:not(.visto) .le { opacity: 0; }
+  .visto .le { animation: letra .6s cubic-bezier(.23, 1, .32, 1) calc(var(--d, 0s) + .1s + var(--n) * .028s) backwards; }
+  @keyframes letra { from { opacity: 0; transform: translateY(.4em) rotate(5deg); } }
+
+  /* Tesis: las palabras del párrafo se encienden una por una conforme baja el scroll */
+  @supports (animation-timeline: view()) {
+    .laser-txt p { view-timeline: --tesis; }
+    .laser-txt .pal { animation: enciende linear both; animation-timeline: --tesis; animation-range: cover calc(10% + var(--p) * 24%) cover calc(16% + var(--p) * 24%); }
+    @keyframes enciende { from { opacity: .18; } }
+  }
 
   /* Línea de tiempo: avanza con el scroll de 2026 a 2022 y cada cartel enciende su punto; el estado del paper se llena igual */
   @supports (animation-timeline: view()) {
@@ -854,6 +870,45 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         var i = [].indexOf.call(el.parentNode.children, el);
         el.style.setProperty("--d", Math.min(i, 4) * 0.08 + "s");  // los hermanos entran en cascada
         el.classList.add("sube"); ioSube.observe(el);
+      });
+    }
+
+    // Tipografía cinética. Sin JS o con «reducir movimiento» el texto queda tal cual; los lectores de pantalla leen la copia .sr
+    if (!quieto.matches) {
+      // Títulos: cada letra en su caja, las palabras sin partirse; la animación la dispara .visto
+      document.querySelectorAll(".cab h2, .laser-txt h2").forEach(function (h) {
+        var n = 0, txt = h.textContent;
+        h.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + txt.split(" ").map(function (w) {
+          return '<span class="pa">' + w.split("").map(function (c) { return '<span class="le" style="--n:' + n++ + '">' + c + "</span>"; }).join("") + "</span>";
+        }).join(" ") + "</span>";
+        h.firstChild.textContent = txt;
+      });
+      // Tesis: una caja por palabra con su lugar en el párrafo (0 a 1) para que se enciendan en orden
+      var pt = document.querySelector(".laser-txt p");
+      if (pt) {
+        var ws = pt.textContent.split(" ");
+        pt.innerHTML = ws.map(function (w, i) { return '<span class="pal" style="--p:' + (i / ws.length).toFixed(3) + '">' + w + "</span>"; }).join(" ");
+      }
+      // Frase de la portada: se decodifica de izquierda a derecha; cada letra tiene su ancho fijo para que nada brinque
+      var fr = document.querySelector(".frase");
+      if (fr && document.fonts) document.fonts.ready.then(function () {
+        var txt = fr.textContent, glifos = "abcdefghijklmnopqrstuvwxyzλπψΩ∂∑01";
+        fr.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + txt.split(" ").map(function (w) {
+          return '<span class="pa">' + w.split("").map(function (c) { return '<span class="le">' + c + "</span>"; }).join("") + "</span>";
+        }).join(" ") + "</span>";
+        fr.firstChild.textContent = txt;
+        var ls = [].slice.call(fr.querySelectorAll(".le")), fin = ls.map(function (l) { return l.textContent; });
+        ls.forEach(function (l) { l.style.width = l.getBoundingClientRect().width + "px"; l.style.textAlign = "center"; });
+        var t0 = performance.now() + 650;  // después de que llega el nombre
+        (function paso(t) {
+          var listo = 0;
+          ls.forEach(function (l, i) {
+            if (t >= t0 + i * 38) { l.textContent = fin[i]; l.style.opacity = ""; listo++; }
+            else if (fin[i] !== ".") { l.textContent = glifos[Math.random() * glifos.length | 0]; l.style.opacity = ".45"; }
+          });
+          if (listo < ls.length) setTimeout(function () { paso(performance.now()); }, 45);
+          else fr.textContent = txt;
+        })(performance.now());
       });
     }
 
