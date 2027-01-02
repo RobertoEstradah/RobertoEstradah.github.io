@@ -522,6 +522,13 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
   .visto h2 .le { animation: letra .6s cubic-bezier(.23, 1, .32, 1) calc(var(--d, 0s) + .1s + var(--n) * .028s) backwards; }
   @keyframes letra { from { opacity: 0; transform: translateY(.4em) rotate(5deg); } }
 
+  /* Titular por palabras: cada palabra entra a ritmo de narración y la última llega con un golpe de zoom */
+  .laser-txt .sube:not(.visto) h2 .pa { opacity: 0; }
+  .laser-txt .visto h2 .pa { animation: palabra .5s cubic-bezier(.23, 1, .32, 1) calc(var(--d, 0s) + .15s + var(--w) * .2s) backwards; }
+  .laser-txt .visto h2 .ult { animation: golpe .55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--d, 0s) + .3s + var(--w) * .2s) backwards; }
+  @keyframes palabra { from { opacity: 0; transform: translateY(.3em); filter: blur(4px); } }
+  @keyframes golpe { from { opacity: 0; transform: scale(1.35); } }
+
   /* Máquina de escribir: la pregunta abierta se teclea con un cursor rojo que avanza y parpadea al final */
   .visto .p-t .le { animation: teclea 1ms calc(var(--d, 0s) + .35s + var(--n) * 55ms) backwards; }
   .p-t .le::after { content: ""; position: absolute; right: -2px; top: .12em; bottom: .08em; width: 2px; background: var(--rojo); opacity: 0; }
@@ -893,7 +900,7 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
     // Tipografía cinética. Sin JS o con «reducir movimiento» el texto queda tal cual; los lectores de pantalla leen la copia .sr
     if (!quieto.matches) {
       // Títulos: cada letra en su caja, las palabras sin partirse; la animación la dispara .visto
-      document.querySelectorAll(".cab h2, .laser-txt h2, .p-t").forEach(function (h) {
+      document.querySelectorAll(".cab h2, .p-t").forEach(function (h) {
         var n = 0, txt = h.textContent;
         h.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + txt.split(" ").map(function (w) {
           return '<span class="pa">' + w.split("").map(function (c) { return '<span class="le" style="--n:' + n++ + '">' + c + "</span>"; }).join("") + "</span>";
@@ -901,6 +908,14 @@ figcaption { font-style: italic; font-size: 14px; line-height: 1.4; color: var(-
         h.firstChild.textContent = txt;
         var ult = h.querySelectorAll(".le"); ult[ult.length - 1].classList.add("ult");
       });
+      // Titular de la tesis: entra palabra por palabra, como los subtítulos de los videos de RE:CORTE
+      var ht = document.querySelector(".laser-txt h2");
+      if (ht) {
+        var tt = ht.textContent, pw = tt.split(" ");
+        ht.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + pw.map(function (w, i) { return '<span class="pa" style="--w:' + i + '">' + w + "</span>"; }).join(" ") + "</span>";
+        ht.firstChild.textContent = tt;
+        ht.querySelector(".pa:last-child").classList.add("ult");
+      }
       // Botones: sus letras hacen una ola al pasar el mouse (el ícono y la flecha no se tocan)
       document.querySelectorAll(".pill").forEach(function (b) {
         var n = 0;
